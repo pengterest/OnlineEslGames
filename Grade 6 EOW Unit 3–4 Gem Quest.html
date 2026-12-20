@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Grade 6 EOW Unit 3–4 Gem Quest</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg2: #1e1b4b;
+    --card: #1e293b;
+    --card-inner: #0f172a;
+    --border: #334155;
+    --accent: #38bdf8;
+    --gold: #fbbf24;
+    --green: #34d399;
+    --pink: #f472b6;
+    --red: #fb7185;
+    --purple: #a78bfa;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; }
+  html, body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, var(--bg2), var(--bg));
+    color: var(--text);
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 32px;
+  }
+
+  /* CONFETTI LAYER */
+  .confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    top: -14px;
+    width: 10px;
+    height: 14px;
+    border-radius: 3px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* TOP HUD */
+  .hud {
+    width: 100%;
+    max-width: 1080px;
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 3px solid var(--accent);
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    backdrop-filter: blur(8px);
+  }
+  .hud-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand {
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: var(--gold);
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hud-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  .teams-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .team-pill {
+    background: #1e293b;
+    border: 2px solid #334155;
+    padding: 6px 12px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.9rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .team-pill.active {
+    border-color: var(--gold);
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+    transform: scale(1.04);
+  }
+  .gem-icon { font-size: 1.05rem; }
+  .streak-pill {
+    background: linear-gradient(45deg, #f59e0b, #ef4444);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  /* QUICK NAV BAR (ALL 6 MODES UNLOCKED) */
+  .quicknav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    padding-top: 6px;
+    border-top: 1px solid #334155;
+  }
+  .nav-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.18s;
+  }
+  .nav-btn:hover { border-color: var(--accent); color: #fff; transform: translateY(-1px); }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #0f172a;
+    border-color: var(--gold);
+    font-weight: 900;
+  }
+
+  /* CONTAINER & PANEL */
+  .container { width: 95%; max-width: 980px; margin: 22px auto; text-align: center; }
+  .panel {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    padding: clamp(18px, 3vw, 28px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.7rem, 4vw, 2.35rem);
+    background: linear-gradient(90deg, #38bdf8, #fbbf24, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  h2 { margin: 0 0 8px; color: var(--gold); }
+  h3 { margin: 16px 0 8px; color: #e2e8f0; font-size: 1.05rem; }
+  p.subtitle { color: var(--muted); margin: 0 0 16px; line-height: 1.45; }
+
+  /* BUTTONS */
+  .btn {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.16s;
+    margin: 4px;
+    box-shadow: 0 4px 0 #1e3a8a;
+  }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .btn:active { transform: translateY(1px); box-shadow: 0 2px 0 #1e3a8a; }
+  .btn.selected { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; box-shadow: 0 4px 0 #92400e; }
+  .btn.green { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 0 #065f46; }
+  .btn.pink { background: linear-gradient(135deg, #ec4899, #db2777); box-shadow: 0 4px 0 #831843; }
+  .btn.purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 4px 0 #4c1d95; }
+  .btn.slate { background: #334155; box-shadow: 0 4px 0 #0f172a; }
+  .btn.sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 9px; margin: 2px; box-shadow: 0 2px 0 rgba(0,0,0,0.4); }
+
+  /* TEAM NAME INPUTS */
+  .team-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 10px 0 6px;
+  }
+  .team-inputs input {
+    background: var(--card-inner);
+    border: 2px solid #475569;
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    width: 170px;
+    text-align: center;
+  }
+  .team-inputs input:focus { outline: none; border-color: var(--gold); }
+
+  /* GAME PICKER GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .game-card {
+    background: var(--card-inner);
+    border: 2px solid #334155;
+    border-radius: 18px;
+    padding: 18px 14px;
+    cursor: pointer;
+    transition: 0.22s;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .game-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(56, 189, 248, 0.16);
+  }
+  .game-icon { font-size: 2.3rem; }
+  .game-card b { font-size: 1.05rem; color: #f8fafc; }
+  .game-card small { color: var(--muted); font-size: 0.82rem; }
+  .deck-badge {
+    margin-top: 4px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+
+  /* GAME ARENA */
+  .arena-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #334155;
+  }
+  .turn-banner { color: var(--gold); font-weight: 900; font-size: 1.08rem; }
+  .deck-counter {
+    background: #0f172a;
+    border: 1px solid #475569;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .question-box {
+    font-size: clamp(1.18rem, 2.5vw, 1.48rem);
+    font-weight: 800;
+    margin: 14px 0 18px;
+    line-height: 1.45;
+    color: #fff;
+  }
+  .hint-box {
+    display: inline-block;
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: var(--gold);
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  /* OPTIONS */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .opt-btn {
+    background: var(--card-inner);
+    border: 2px solid #475569;
+    color: #f8fafc;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.18s;
+    line-height: 1.3;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #172554; }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.selected { border-color: var(--gold); background: rgba(251, 191, 36, 0.15); }
+  .opt-btn.correct { background: #065f46; border-color: var(--green); color: #ecfdf5; }
+  .opt-btn.wrong { background: #881337; border-color: var(--red); color: #fff1f2; }
+
+  /* TILES FOR SPELL & UNSCRAMBLE */
+  .slot-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 800; margin-top: 8px; }
+  .slot-area {
+    min-height: 62px;
+    background: var(--card-inner);
+    border: 2px dashed #475569;
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 12px;
+  }
+  .slot-area.answer-zone { border-color: var(--accent); background: rgba(15, 23, 42, 0.85); }
+  .tile {
+    background: #334155;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1.08rem;
+    cursor: pointer;
+    user-select: none;
+    border: 2px solid #475569;
+    border-bottom: 4px solid #0f172a;
+    transition: 0.15s;
+  }
+  .tile:hover { background: var(--accent); color: #0f172a; border-color: var(--accent); transform: translateY(-2px); }
+  .tile.placed { background: #1d4ed8; border-color: #60a5fa; border-bottom-color: #1e3a8a; }
+  .tile.placed:hover { background: var(--pink); border-color: var(--pink); color: #0f172a; }
+  .tile.used { opacity: 0.25; pointer-events: none; transform: none; }
+
+  /* RAPID CATCH */
+  .catch-arena {
+    position: relative;
+    height: 290px;
+    background: radial-gradient(circle at bottom, #172554, #0f172a);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid #475569;
+    margin-top: 10px;
+  }
+  .bubble {
+    position: absolute;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 0.95rem;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    color: #0f172a;
+    cursor: pointer;
+    animation: floatUp 4.8s linear forwards;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    border: 2px solid rgba(255,255,255,0.45);
+    white-space: nowrap;
+    user-select: none;
+  }
+  .bubble:hover { transform: scale(1.08); }
+  @keyframes floatUp { from { bottom: -55px; } to { bottom: 320px; } }
+
+  /* FEEDBACK */
+  .feedback { font-size: 1.15rem; font-weight: 900; min-height: 28px; margin-top: 14px; }
+  .pts-pill {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: var(--gold);
+    font-size: 0.86rem;
+    font-weight: 800;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 200;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-card {
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: 22px;
+    padding: 24px;
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+  }
+  .lb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+  .lb-row.rank-1 { border-color: var(--gold); background: rgba(251, 191, 36, 0.08); }
+  .lb-rank { font-size: 1.65rem; min-width: 38px; text-align: center; }
+  .lb-info { flex: 1; min-width: 130px; }
+  .lb-name { font-weight: 900; font-size: 1.05rem; color: #fff; }
+  .lb-meta { font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .lb-score { font-size: 1.4rem; font-weight: 900; color: var(--gold); min-width: 64px; text-align: right; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    border: 2px solid var(--gold);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 300;
+    display: none;
+  }
+  .toast.show { display: block; }
+
+  @media (max-width: 600px) {
+    .hud { padding: 10px 12px; }
+    .options-grid { grid-template-columns: 1fr; }
+    .tile { padding: 8px 12px; font-size: 0.98rem; }
+    .team-inputs input { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="confetti-layer" id="confettiLayer"></div>
+
+<header class="hud">
+  <div class="hud-top">
+    <div class="brand" id="brandHome">💎 Grade 6 EOW Unit 3–4 Gem Quest</div>
+    <div class="teams-bar" id="teamsBar"></div>
+    <div class="hud-actions">
+      <button class="btn sm slate" id="soundToggleBtn" type="button">🔊 Sound: On</button>
+      <button class="btn sm purple" id="openLbBtn" type="button">🏆 Leaderboard</button>
+      <button class="btn sm pink" id="menuBtn" type="button">🎮 Game Picker</button>
+    </div>
+  </div>
+  <!-- Persistent Quick-Nav: Every mode unlocked & playable anytime -->
+  <nav class="quicknav" aria-label="Game Modes">
+    <button class="nav-btn" data-mode="mcq" type="button">🎯 Best Answer</button>
+    <button class="nav-btn" data-mode="spell" type="button">🔤 Spell Master</button>
+    <button class="nav-btn" data-mode="unscramble" type="button">🧩 Sentence Builder</button>
+    <button class="nav-btn" data-mode="match" type="button">🃏 Grammar Match</button>
+    <button class="nav-btn" data-mode="qa" type="button">💬 Q&amp;A Quest</button>
+    <button class="nav-btn" data-mode="catch" type="button">⚡ Rapid Catch</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- SETUP / PICKER SCREEN -->
+  <section class="panel" id="setupScreen">
+    <h1>Grade 6 EOW Unit 3–4 Gem Quest</h1>
+    <p class="subtitle">Health &amp; Body • Past Simple • Comparatives • Reflexive Pronouns • Modals (should / must)<br>All 6 game modes are unlocked! Non-repeating question decks keep every round fresh.</p>
+
+    <h3>Step 1: Choose Players / Teams &amp; Edit Names</h3>
+    <div>
+      <button class="btn selected" data-players="1" type="button">1 Player</button>
+      <button class="btn" data-players="2" type="button">2 Teams</button>
+      <button class="btn" data-players="3" type="button">3 Teams</button>
+    </div>
+    <div class="team-inputs" id="teamInputs"></div>
+
+    <h3>Step 2: Pick Any Adventure Game (All Unlocked!)</h3>
+    <div class="grid" id="pickerGrid"></div>
+  </section>
+
+  <!-- GAME ARENA -->
+  <section class="panel" id="gameScreen" style="display:none;">
+    <div class="arena-header">
+      <div class="turn-banner" id="turnBanner"></div>
+      <div class="deck-counter" id="deckCounter"></div>
+    </div>
+    <div id="gameArea"></div>
+    <div class="feedback" id="feedback"></div>
+    <div id="ptsBreakdown"></div>
+    <div style="margin-top:14px;">
+      <button class="btn green" id="nextBtn" style="display:none;" type="button">Next Challenge ➡️</button>
+    </div>
+  </section>
+</main>
+
+<!-- LEADERBOARD MODAL -->
+<div class="modal-overlay" id="lbModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+      <h2 style="margin:0;">🏆 Team Leaderboard</h2>
+      <button class="btn sm slate" id="closeLbBtn" type="button">Close ✕</button>
+    </div>
+    <div id="lbBody"></div>
+    <div style="margin-top:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+      <button class="btn sm pink" id="resetScoresBtn" type="button">↻ Reset All Scores</button>
+      <button class="btn sm slate" id="resetDecksBtn" type="button">🔀 Reshuffle All Decks</button>
+    </div>
+    <p style="font-size:0.78rem;color:var(--muted);margin:10px 0 0;">Gem Tiers: 💠 0–9 pts • 💚 10–24 pts • ❤️ 25–44 pts • 👑 45+ pts</p>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL (no native confirm()) -->
+<div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="modal-card" style="max-width:400px;text-align:center;">
+    <div style="font-size:2.4rem;margin-bottom:6px;">⚠️</div>
+    <h2 id="confirmTitle">Reset?</h2>
+    <p class="subtitle" id="confirmMsg"></p>
+    <div>
+      <button class="btn pink" id="confirmYes" type="button">Yes</button>
+      <button class="btn slate" id="confirmNo" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+
+// True Fisher-Yates shuffle
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Guaranteed derangement shuffle for Unscramble / Sentence Builder
+// Ensures the shuffled word order is NEVER equal to the answer order!
+function shuffleGuaranteedDifferent(words) {
+  if (words.length <= 1) return [...words];
+  const original = words.join(" ");
+  let shuffled = shuffle(words);
+  let tries = 0;
+  while (shuffled.join(" ") === original && tries < 25) {
+    shuffled = shuffle(words);
+    tries++;
+  }
+  if (shuffled.join(" ") === original) {
+    // Force swap first two distinct words
+    for (let i = 1; i < shuffled.length; i++) {
+      if (shuffled[i] !== shuffled[0]) {
+        [shuffled[0], shuffled[i]] = [shuffled[i], shuffled[0]];
+        break;
+      }
+    }
+  }
+  return shuffled;
+}
+
+// Sound FX via Web Audio API (100% offline)
+let audioCtx = null;
+let soundOn = true;
+function playTone(freq, type = "sine", dur = 0.14, vol = 0.12) {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function playWinChime() {
+  playTone(523.25, "sine", 0.12);
+  setTimeout(() => playTone(659.25, "sine", 0.12), 90);
+  setTimeout(() => playTone(783.99, "sine", 0.22), 180);
+}
+
+function launchConfetti(count = 36) {
+  const layer = $("confettiLayer");
+  const colors = ["#fbbf24", "#38bdf8", "#34d399", "#f472b6", "#a78bfa", "#fb7185"];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("div");
+    el.className = "confetti-piece";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.background = colors[i % colors.length];
+    el.style.animationDuration = (1.5 + Math.random() * 1.6) + "s";
+    el.style.animationDelay = (Math.random() * 0.25) + "s";
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 3400);
+  }
+}
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._tid);
+  toast._tid = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function getGemTier(score) {
+  if (score >= 45) return { icon: "👑", label: "Crown" };
+  if (score >= 25) return { icon: "❤️", label: "Ruby" };
+  if (score >= 10) return { icon: "💚", label: "Emerald" };
+  return { icon: "💠", label: "Crystal" };
+}
+
+// Game Mode Metadata
+const MODES = [
+  { id: "mcq", icon: "🎯", title: "Choose Best Answer", desc: "16 Grammar & Health MCQs" },
+  { id: "spell", icon: "🔤", title: "Spell Master", desc: "12 Words • Undo & Hint" },
+  { id: "unscramble", icon: "🧩", title: "Sentence Builder", desc: "10 Sentences • True Shuffle" },
+  { id: "match", icon: "🃏", title: "Grammar Match", desc: "5 Distinct Pair Sets" },
+  { id: "qa", icon: "💬", title: "Q&A Quest", desc: "10 Real-World Q&A Pairs" },
+  { id: "catch", icon: "⚡", title: "Rapid Click Catch", desc: "4 Speed Bubble Rounds" }
+];
+
+// EXPANDED CURRICULUM BANK (Grade 6 EOW Unit 3–4)
+const BANK = {
+  mcq: [
+    { q: "You _____ eat too much candy if you have a toothache.", opts: ["shouldn't", "should", "mustn't to", "aren't"], a: "shouldn't" },
+    { q: "Yesterday, Maya _____ a terrible headache after school.", opts: ["had", "have", "has", "having"], a: "had" },
+    { q: "Which sentence uses the comparative form correctly?", opts: ["Running is healthier than watching TV.", "Running is more healthy than watch TV.", "Running is healthiest than TV.", "Running healthy than TV."], a: "Running is healthier than watching TV." },
+    { q: "He fell off his bike and hurt _____.", opts: ["himself", "herself", "yourself", "themselves"], a: "himself" },
+    { q: "You _____ wear a helmet when you ride a skateboard.", opts: ["must", "shouldn't", "mustn't", "didn't"], a: "must" },
+    { q: "She cut _____ while slicing an apple for lunch.", opts: ["herself", "himself", "myself", "ourselves"], a: "herself" },
+    { q: "Students _____ run in the wet hallway.", opts: ["mustn't", "must", "should", "were"], a: "mustn't" },
+    { q: "Last night, Leo _____ to the clinic because of a fever.", opts: ["went", "go", "goes", "going"], a: "went" },
+    { q: "Drinking water is _____ than drinking soda every day.", opts: ["better", "gooder", "more good", "best"], a: "better" },
+    { q: "Be careful with that hot soup or you'll burn _____!", opts: ["yourself", "himself", "herself", "itself"], a: "yourself" },
+    { q: "We _____ the medicine three times a day yesterday.", opts: ["took", "take", "taken", "taking"], a: "took" },
+    { q: "Tom didn't sleep well, so he _____ very tired this morning.", opts: ["felt", "feel", "feels", "feeling"], a: "felt" },
+    { q: "They painted the health poster all by _____.", opts: ["themselves", "himself", "herself", "myself"], a: "themselves" },
+    { q: "A cold is usually _____ than a broken arm.", opts: ["less serious", "more serious", "bad", "worst"], a: "less serious" },
+    { q: "I made _____ a warm cup of tea for my sore throat.", opts: ["myself", "yourself", "himself", "herself"], a: "myself" },
+    { q: "You _____ stay home and rest when you have a high fever.", opts: ["should", "shouldn't", "mustn't", "aren't"], a: "should" }
+  ],
+  spell: [
+    { hint: "A pain in your tooth (9 letters)", word: "TOOTHACHE" },
+    { hint: "High body temperature when sick (5 letters)", word: "FEVER" },
+    { hint: "Good for your body and strength (7 letters)", word: "HEALTHY" },
+    { hint: "Past tense of 'break' (5 letters)", word: "BROKE" },
+    { hint: "A pain in your belly/stomach (11 letters)", word: "STOMACHACHE" },
+    { hint: "A pain in your head (8 letters)", word: "HEADACHE" },
+    { hint: "Something a doctor gives to help you get better (8 letters)", word: "MEDICINE" },
+    { hint: "Physical activity to stay fit (8 letters)", word: "EXERCISE" },
+    { hint: "Having great physical power (6 letters)", word: "STRONG" },
+    { hint: "A doctor who takes care of your teeth (7 letters)", word: "DENTIST" },
+    { hint: "Air forced loudly from your throat when sick (5 letters)", word: "COUGH" },
+    { hint: "Body tissue that helps you move and lift (6 letters)", word: "MUSCLE" }
+  ],
+  unscramble: [
+    { words: ["You", "should", "drink", "plenty", "of", "water."], answer: "You should drink plenty of water." },
+    { words: ["She", "went", "to", "the", "dentist", "yesterday."], answer: "She went to the dentist yesterday." },
+    { words: ["Exercise", "makes", "your", "muscles", "stronger."], answer: "Exercise makes your muscles stronger." },
+    { words: ["He", "hurt", "himself", "playing", "soccer."], answer: "He hurt himself playing soccer." },
+    { words: ["We", "must", "wash", "our", "hands", "before", "eating."], answer: "We must wash our hands before eating." },
+    { words: ["They", "shouldn't", "eat", "too", "many", "sweets."], answer: "They shouldn't eat too many sweets." },
+    { words: ["My", "brother", "had", "a", "bad", "fever", "last", "night."], answer: "My brother had a bad fever last night." },
+    { words: ["Sleeping", "early", "is", "better", "than", "staying", "up", "late."], answer: "Sleeping early is better than staying up late." },
+    { words: ["I", "took", "some", "medicine", "for", "my", "cough."], answer: "I took some medicine for my cough." },
+    { words: ["The", "doctor", "told", "her", "to", "rest."], answer: "The doctor told her to rest." }
+  ],
+  match: [
+    { title: "Irregular Past Tense", pairs: [["go", "went"], ["feel", "felt"], ["take", "took"], ["eat", "ate"]] },
+    { title: "Comparatives", pairs: [["strong", "stronger"], ["good", "better"], ["bad", "worse"], ["healthy", "healthier"]] },
+    { title: "Reflexive Pronouns", pairs: [["I", "myself"], ["He", "himself"], ["She", "herself"], ["They", "themselves"]] },
+    { title: "Illness → Best Advice", pairs: [["toothache", "see a dentist"], ["fever", "stay in bed"], ["sore throat", "drink warm tea"], ["headache", "rest in a quiet room"]] },
+    { title: "Healthy Action Pairs", pairs: [["brush", "your teeth"], ["wash", "your hands"], ["exercise", "your muscles"], ["eat", "fresh vegetables"]] }
+  ],
+  qa: [
+    { q: "Q: What's the matter with Leo?", opts: ["A: He has a sore throat.", "A: Yes, he does.", "A: At 3 o'clock.", "A: Because he is tall."], a: "A: He has a sore throat." },
+    { q: "Q: How often do you brush your teeth?", opts: ["A: Twice a day.", "A: With a toothbrush.", "A: Yesterday morning.", "A: Yes, I did."], a: "A: Twice a day." },
+    { q: "Q: What should I do for a bad cough?", opts: ["A: You should drink warm water and rest.", "A: You should eat ice cream.", "A: I went to the park.", "A: Yes, it is."], a: "A: You should drink warm water and rest." },
+    { q: "Q: Did Maya go to school yesterday?", opts: ["A: No, she had a fever.", "A: Yes, she has a book.", "A: Twice a week.", "A: At the dentist."], a: "A: No, she had a fever." },
+    { q: "Q: How did Sam hurt himself?", opts: ["A: He fell off his bike.", "A: He is taller than me.", "A: Tomorrow morning.", "A: Drink more water."], a: "A: He fell off his bike." },
+    { q: "Q: Which is healthier, apples or chips?", opts: ["A: Apples are healthier than chips.", "A: Yes, I like apples.", "A: At the supermarket.", "A: I ate them yesterday."], a: "A: Apples are healthier than chips." },
+    { q: "Q: Why did you see the dentist?", opts: ["A: Because I had a toothache.", "A: Because I am sleepy.", "A: Next Friday.", "A: With my mom."], a: "A: Because I had a toothache." },
+    { q: "Q: Must we wear helmets when cycling?", opts: ["A: Yes, we must!", "A: No, it wasn't.", "A: Twice a day.", "A: I broke my pencil."], a: "A: Yes, we must!" },
+    { q: "Q: How did you feel after exercising?", opts: ["A: I felt stronger and happier.", "A: I am going to bed.", "A: Because it rained.", "A: At 7:00 PM."], a: "A: I felt stronger and happier." },
+    { q: "Q: Who helped Mia make her smoothie?", opts: ["A: Nobody, she made it herself.", "A: Yes, she did.", "A: A stomachache.", "A: Better than before."], a: "A: Nobody, she made it herself." }
+  ],
+  catch: [
+    { prompt: "Click Past Tense Verbs! (Catch 3)", good: ["WENT", "SAW", "HAD", "TOOK", "FELT", "ATE", "BROKE"], bad: ["GOES", "EATING", "RUNS", "PLAY", "SWIM", "MAKE"] },
+    { prompt: "Click Healthy Habits! (Catch 3)", good: ["SLEEP WELL", "EAT FRUIT", "EXERCISE", "DRINK WATER", "WASH HANDS"], bad: ["STAY UP LATE", "EAT JUNK", "SKIP MEALS", "NO REST", "TOO MUCH SODA"] },
+    { prompt: "Click Comparatives! (Catch 3)", good: ["STRONGER", "HEALTHIER", "BETTER", "WORSE", "FASTER", "TALLER"], bad: ["STRONG", "HEALTHY", "GOOD", "RUNNING", "FEVER", "HIMSELF"] },
+    { prompt: "Click Health Problems! (Catch 3)", good: ["FEVER", "COUGH", "HEADACHE", "TOOTHACHE", "SORE THROAT"], bad: ["DENTIST", "MEDICINE", "APPLE", "BICYCLE", "WATER", "STRONG"] }
+  ]
+};
+
+// State
+let numPlayers = 1;
+let currentPlayer = 0;
+let teams = [
+  { name: "Team 1", score: 0, streak: 0, bestStreak: 0, correct: 0, total: 0 },
+  { name: "Team 2", score: 0, streak: 0, bestStreak: 0, correct: 0, total: 0 },
+  { name: "Team 3", score: 0, streak: 0, bestStreak: 0, correct: 0, total: 0 }
+];
+let currentMode = "";
+let roundStartTime = 0;
+let catchTimer = null;
+let shouldAdvanceTurn = false;
+
+// Non-repeating shuffled deck queues per mode
+const decks = {};
+function initDeck(mode) {
+  decks[mode] = shuffle(BANK[mode]);
+}
+function drawFromDeck(mode) {
+  if (!decks[mode] || decks[mode].length === 0) {
+    initDeck(mode);
+    toast(`✨ All ${mode.toUpperCase()} items completed! Reshuffled fresh deck!`);
+  }
+  const item = decks[mode].pop();
+  const total = BANK[mode].length;
+  const completedCount = total - decks[mode].length;
+  return { item, completedCount, total };
+}
+function resetAllDecks() {
+  MODES.forEach(m => initDeck(m.id));
+  renderPicker();
+}
+
+// Render Setup Team Inputs
+function renderTeamInputs() {
+  const wrap = $("teamInputs");
+  wrap.innerHTML = "";
+  for (let i = 0; i < numPlayers; i++) {
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.maxLength = 18;
+    inp.value = teams[i].name;
+    inp.placeholder = `Team ${i + 1}`;
+    inp.addEventListener("input", () => {
+      teams[i].name = inp.value.trim() || `Team ${i + 1}`;
+      renderHUD();
+    });
+    wrap.appendChild(inp);
+  }
+}
+
+function renderPicker() {
+  $("pickerGrid").innerHTML = MODES.map(m => {
+    const left = decks[m.id] ? decks[m.id].length : BANK[m.id].length;
+    const total = BANK[m.id].length;
+    return `
+      <div class="game-card" data-start-mode="${m.id}" role="button" tabindex="0">
+        <div class="game-icon">${m.icon}</div>
+        <b>${m.title}</b>
+        <small>${m.desc}</small>
+        <span class="deck-badge">${left}/${total} left in deck</span>
+      </div>`;
+  }).join("");
+  $("pickerGrid").querySelectorAll("[data-start-mode]").forEach(el => {
+    el.addEventListener("click", () => startGame(el.dataset.startMode));
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") startGame(el.dataset.startMode);
+    });
+  });
+}
+
+function renderHUD() {
+  const bar = $("teamsBar");
+  bar.innerHTML = teams.slice(0, numPlayers).map((t, i) => {
+    const tier = getGemTier(t.score);
+    const streakHtml = t.streak >= 2 ? `<span class="streak-pill">🔥 x${t.streak}</span>` : "";
+    return `
+      <div class="team-pill ${i === currentPlayer ? "active" : ""}">
+        <span class="gem-icon" title="${tier.label} Tier">${tier.icon}</span>
+        <b>${esc(t.name)}</b>
+        <span style="color:var(--gold);font-weight:900;">${t.score}</span>
+        ${streakHtml}
+      </div>`;
+  }).join("");
+  document.querySelectorAll(".nav-btn[data-mode]").forEach(b => {
+    b.classList.toggle("active", b.dataset.mode === currentMode && $("gameScreen").style.display === "block");
+  });
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function showMenu() {
+  clearInterval(catchTimer);
+  currentMode = "";
+  $("gameScreen").style.display = "none";
+  $("setupScreen").style.display = "block";
+  renderPicker();
+  renderHUD();
+}
+
+function startGame(mode) {
+  clearInterval(catchTimer);
+  currentMode = mode;
+  shouldAdvanceTurn = false;
+  $("setupScreen").style.display = "none";
+  $("gameScreen").style.display = "block";
+  nextRound();
+}
+
+function awardPoints(basePts, speedBonus = 0, msgPrefix = "Awesome!") {
+  const t = teams[currentPlayer];
+  t.total++;
+  t.correct++;
+  t.streak++;
+  if (t.streak > t.bestStreak) t.bestStreak = t.streak;
+
+  const mult = t.streak >= 5 ? 3 : t.streak >= 3 ? 2 : 1;
+  const totalEarned = (basePts + speedBonus) * mult;
+  t.score += totalEarned;
+
+  if (mult > 1) launchConfetti(34);
+  playWinChime();
+
+  const fb = $("feedback");
+  fb.style.color = "var(--green)";
+  fb.textContent = mult > 1 ? `🔥 ${mult}x STREAK! ${msgPrefix}` : `💎 ${msgPrefix}`;
+
+  const parts = [`+${basePts} Base`];
+  if (speedBonus > 0) parts.push(`+${speedBonus} Speed ⚡`);
+  if (mult > 1) parts.push(`×${mult} Streak`);
+  $("ptsBreakdown").innerHTML = `<div class="pts-pill">${parts.join(" • ")} = <b>+${totalEarned} pts</b></div>`;
+
+  shouldAdvanceTurn = true;
+  $("nextBtn").style.display = "inline-block";
+  renderHUD();
+}
+
+function wrongAnswer(msg = "Oops! Try the next one!") {
+  const t = teams[currentPlayer];
+  t.total++;
+  t.streak = 0;
+  playTone(185, "sawtooth", 0.24, 0.1);
+  const fb = $("feedback");
+  fb.style.color = "var(--red)";
+  fb.textContent = msg;
+  $("ptsBreakdown").innerHTML = "";
+  shouldAdvanceTurn = true;
+  $("nextBtn").style.display = "inline-block";
+  renderHUD();
+}
+
+function nextRound() {
+  clearInterval(catchTimer);
+  if (shouldAdvanceTurn && numPlayers > 1) {
+    currentPlayer = (currentPlayer + 1) % numPlayers;
+  }
+  shouldAdvanceTurn = false;
+  renderHUD();
+
+  $("feedback").textContent = "";
+  $("ptsBreakdown").innerHTML = "";
+  $("nextBtn").style.display = "none";
+
+  const { item, completedCount, total } = drawFromDeck(currentMode);
+  const modeMeta = MODES.find(m => m.id === currentMode);
+  $("turnBanner").textContent = `⭐ ${teams[currentPlayer].name}'s Turn • ${modeMeta.icon} ${modeMeta.title}`;
+  $("deckCounter").textContent = `Card ${completedCount} / ${total}`;
+
+  const area = $("gameArea");
+  roundStartTime = Date.now();
+
+  if (currentMode === "mcq" || currentMode === "qa") {
+    const shuffledOpts = shuffle(item.opts);
+    area.innerHTML = `<div class="question-box">${esc(item.q)}</div><div class="options-grid" id="opts"></div>`;
+    shuffledOpts.forEach(opt => {
+      const b = document.createElement("button");
+      b.className = "opt-btn";
+      b.type = "button";
+      b.textContent = opt;
+      b.onclick = () => {
+        const elapsed = (Date.now() - roundStartTime) / 1000;
+        const speedBonus = elapsed < 6 ? 2 : 0;
+        area.querySelectorAll(".opt-btn").forEach(x => {
+          x.disabled = true;
+          if (x.textContent === item.a) x.classList.add("correct");
+        });
+        if (opt === item.a) {
+          awardPoints(3, speedBonus, "Correct!");
+        } else {
+          b.classList.add("wrong");
+          wrongAnswer(`Correct answer: ${item.a}`);
+        }
+      };
+      $("opts").appendChild(b);
+    });
+  }
+
+  else if (currentMode === "spell") {
+    const letters = shuffleGuaranteedDifferent(item.word.split(""));
+    let built = []; // array of { ch, poolIdx }
+    let hintUsed = false;
+
+    const renderSpell = () => {
+      const slot = $("spellSlot");
+      const pool = $("letterPool");
+      if (!slot || !pool) return;
+      slot.innerHTML = "";
+      built.forEach((entry, idx) => {
+        const t = document.createElement("div");
+        t.className = "tile placed";
+        t.textContent = entry.ch;
+        t.title = "Click to remove letter";
+        t.onclick = () => {
+          if ($("nextBtn").style.display === "inline-block") return;
+          built.splice(idx, 1);
+          playTone(360, "sine", 0.06);
+          renderSpell();
+        };
+        slot.appendChild(t);
+      });
+      pool.innerHTML = "";
+      letters.forEach((ch, pIdx) => {
+        const used = built.some(e => e.poolIdx === pIdx);
+        const t = document.createElement("div");
+        t.className = "tile" + (used ? " used" : "");
+        t.textContent = ch;
+        t.onclick = () => {
+          if (used || $("nextBtn").style.display === "inline-block") return;
+          built.push({ ch, poolIdx: pIdx });
+          playTone(520, "sine", 0.06);
+          renderSpell();
+          if (built.length === item.word.length) {
+            const guess = built.map(e => e.ch).join("");
+            if (guess === item.word) awardPoints(hintUsed ? 4 : 5, 0, `Spelled ${item.word}!`);
+            else wrongAnswer(`Correct spelling: ${item.word}`);
+          }
+        };
+        pool.appendChild(t);
+      });
+    };
+
+    area.innerHTML = `
+      <div class="question-box">Spell: ${esc(item.hint)}</div>
+      <div class="hint-box hidden" id="spellHint"></div>
+      <div class="slot-label">Your Word (tap a letter to remove it)</div>
+      <div class="slot-area answer-zone" id="spellSlot"></div>
+      <div class="slot-label">Letter Pool</div>
+      <div class="slot-area" id="letterPool"></div>
+      <div>
+        <button class="btn sm slate" id="clearSpellBtn" type="button">⌫ Clear</button>
+        <button class="btn sm purple" id="hintSpellBtn" type="button">💡 Show Hint</button>
+      </div>`;
+
+    $("clearSpellBtn").onclick = () => {
+      if ($("nextBtn").style.display === "inline-block") return;
+      built = [];
+      renderSpell();
+    };
+    $("hintSpellBtn").onclick = () => {
+      hintUsed = true;
+      const hb = $("spellHint");
+      hb.classList.remove("hidden");
+      hb.style.display = "inline-block";
+      hb.textContent = `Hint: Starts with "${item.word[0]}" and ends with "${item.word[item.word.length - 1]}"`;
+    };
+    renderSpell();
+  }
+
+  else if (currentMode === "unscramble") {
+    let shuffledWords = shuffleGuaranteedDifferent(item.words);
+    let built = []; // array of { w, poolIdx }
+
+    const renderUnscramble = () => {
+      const slot = $("sentSlot");
+      const pool = $("wordPool");
+      if (!slot || !pool) return;
+      slot.innerHTML = "";
+      built.forEach((entry, idx) => {
+        const t = document.createElement("div");
+        t.className = "tile placed";
+        t.textContent = entry.w;
+        t.title = "Click to return word to pool";
+        t.onclick = () => {
+          if ($("nextBtn").style.display === "inline-block") return;
+          built.splice(idx, 1);
+          playTone(360, "sine", 0.06);
+          renderUnscramble();
+        };
+        slot.appendChild(t);
+      });
+      pool.innerHTML = "";
+      shuffledWords.forEach((w, pIdx) => {
+        const used = built.some(e => e.poolIdx === pIdx);
+        const t = document.createElement("div");
+        t.className = "tile" + (used ? " used" : "");
+        t.textContent = w;
+        t.onclick = () => {
+          if (used || $("nextBtn").style.display === "inline-block") return;
+          built.push({ w, poolIdx: pIdx });
+          playTone(540, "sine", 0.06);
+          renderUnscramble();
+          if (built.length === item.words.length) {
+            const sentence = built.map(e => e.w).join(" ");
+            if (sentence === item.answer) awardPoints(6, 0, "Perfect sentence!");
+            else wrongAnswer(`Correct: ${item.answer}`);
+          }
+        };
+        pool.appendChild(t);
+      });
+    };
+
+    area.innerHTML = `
+      <div class="question-box">Unscramble the words to build a correct sentence:</div>
+      <div class="slot-label">Your Sentence (tap a word to remove it)</div>
+      <div class="slot-area answer-zone" id="sentSlot"></div>
+      <div class="slot-label">Word Bank</div>
+      <div class="slot-area" id="wordPool"></div>
+      <div>
+        <button class="btn sm slate" id="clearSentBtn" type="button">⌫ Clear</button>
+        <button class="btn sm purple" id="reshuffleSentBtn" type="button">🔀 Reshuffle Words</button>
+      </div>`;
+
+    $("clearSentBtn").onclick = () => {
+      if ($("nextBtn").style.display === "inline-block") return;
+      built = [];
+      renderUnscramble();
+    };
+    $("reshuffleSentBtn").onclick = () => {
+      if ($("nextBtn").style.display === "inline-block") return;
+      built = [];
+      shuffledWords = shuffleGuaranteedDifferent(item.words);
+      playTone(460, "sine", 0.07);
+      renderUnscramble();
+    };
+    renderUnscramble();
+  }
+
+  else if (currentMode === "match") {
+    let cards = [];
+    item.pairs.forEach((p, idx) => {
+      cards.push({ text: p[0], id: idx }, { text: p[1], id: idx });
+    });
+    cards = shuffle(cards);
+    let first = null, matched = 0, locked = false;
+
+    area.innerHTML = `
+      <div class="question-box">Match the Pairs: <span style="color:var(--accent);">${esc(item.title)}</span></div>
+      <div class="options-grid" id="matchGrid"></div>`;
+
+    cards.forEach(c => {
+      const b = document.createElement("button");
+      b.className = "opt-btn";
+      b.type = "button";
+      b.textContent = c.text;
+      b.onclick = () => {
+        if (locked || b.classList.contains("correct") || b === first?.btn) return;
+        b.classList.add("selected");
+        if (!first) {
+          first = { c, btn: b };
+        } else {
+          if (first.c.id === c.id) {
+            b.classList.remove("selected");
+            first.btn.classList.remove("selected");
+            b.classList.add("correct");
+            first.btn.classList.add("correct");
+            playTone(660, "sine", 0.12);
+            matched++;
+            if (matched === item.pairs.length) awardPoints(6, 0, "All pairs matched!");
+          } else {
+            locked = true;
+            const prev = first.btn;
+            b.classList.add("wrong");
+            prev.classList.add("wrong");
+            playTone(200, "sawtooth", 0.18);
+            setTimeout(() => {
+              b.classList.remove("selected", "wrong");
+              prev.classList.remove("selected", "wrong");
+              locked = false;
+            }, 420);
+          }
+          first = null;
+        }
+      };
+      $("matchGrid").appendChild(b);
+    });
+  }
+
+  else if (currentMode === "catch") {
+    let caught = 0;
+    const target = 3;
+    area.innerHTML = `
+      <div class="question-box">⚡ ${esc(item.prompt)}</div>
+      <div class="hint-box" id="catchProgress">Caught: 0 / ${target}</div>
+      <div class="catch-arena" id="arena"></div>`;
+    const pool = [
+      ...item.good.map(t => ({ t, ok: true })),
+      ...item.bad.map(t => ({ t, ok: false }))
+    ];
+    const spawnBubble = () => {
+      const arena = $("arena");
+      if (!arena) return clearInterval(catchTimer);
+      const entry = pool[Math.floor(Math.random() * pool.length)];
+      const el = document.createElement("div");
+      el.className = "bubble";
+      el.textContent = entry.t;
+      el.style.left = Math.floor(Math.random() * 68 + 4) + "%";
+      el.onclick = () => {
+        if ($("nextBtn").style.display === "inline-block") return;
+        el.remove();
+        if (entry.ok) {
+          caught++;
+          playTone(720, "sine", 0.1);
+          const cp = $("catchProgress");
+          if (cp) cp.textContent = `Caught: ${caught} / ${target}`;
+          if (caught >= target) {
+            clearInterval(catchTimer);
+            const elapsed = (Date.now() - roundStartTime) / 1000;
+            const speedBonus = elapsed < 8 ? 3 : elapsed < 12 ? 1 : 0;
+            awardPoints(5, speedBonus, "Fast catching!");
+          }
+        } else {
+          clearInterval(catchTimer);
+          wrongAnswer(`"${entry.t}" doesn't belong here!`);
+        }
+      };
+      arena.appendChild(el);
+      setTimeout(() => el.remove(), 4800);
+    };
+    spawnBubble();
+    catchTimer = setInterval(spawnBubble, 820);
+  }
+}
+
+// Leaderboard Modal
+function openLeaderboard() {
+  renderLeaderboard();
+  $("lbModal").classList.add("show");
+}
+function renderLeaderboard() {
+  const ranked = teams.slice(0, numPlayers)
+    .map((t, idx) => ({ ...t, idx }))
+    .sort((a, b) => b.score - a.score);
+  const medals = ["🥇", "🥈", "🥉"];
+
+  $("lbBody").innerHTML = ranked.map((t, r) => {
+    const tier = getGemTier(t.score);
+    const acc = t.total ? Math.round((t.correct / t.total) * 100) : 0;
+    return `
+      <div class="lb-row ${r === 0 ? "rank-1" : ""}">
+        <div class="lb-rank">${medals[r] || `#${r + 1}`}</div>
+        <div class="lb-info">
+          <div class="lb-name">${tier.icon} ${esc(t.name)}</div>
+          <div class="lb-meta">Accuracy: ${acc}% (${t.correct}/${t.total}) • Best Streak: 🔥 ${t.bestStreak}</div>
+        </div>
+        <div class="lb-score">${t.score}</div>
+        <div>
+          <button class="btn sm green" data-adj="${t.idx}" data-val="5" type="button">+5</button>
+          <button class="btn sm pink" data-adj="${t.idx}" data-val="-5" type="button">-5</button>
+        </div>
+      </div>`;
+  }).join("");
+
+  $("lbBody").querySelectorAll("[data-adj]").forEach(btn => {
+    btn.onclick = () => {
+      const idx = +btn.dataset.adj;
+      const val = +btn.dataset.val;
+      teams[idx].score = Math.max(0, teams[idx].score + val);
+      playTone(val > 0 ? 700 : 280, "sine", 0.08);
+      renderLeaderboard();
+      renderHUD();
+    };
+  });
+}
+
+function showConfirm(title, msg, onYes) {
+  $("confirmTitle").textContent = title;
+  $("confirmMsg").textContent = msg;
+  $("confirmModal").classList.add("show");
+  const close = () => $("confirmModal").classList.remove("show");
+  $("confirmYes").onclick = () => { close(); onYes(); };
+  $("confirmNo").onclick = close;
+}
+
+// Event Wiring
+$("brandHome").onclick = showMenu;
+$("menuBtn").onclick = showMenu;
+$("nextBtn").onclick = nextRound;
+$("openLbBtn").onclick = openLeaderboard;
+$("closeLbBtn").onclick = () => $("lbModal").classList.remove("show");
+$("lbModal").addEventListener("click", e => {
+  if (e.target === $("lbModal")) $("lbModal").classList.remove("show");
+});
+$("soundToggleBtn").onclick = () => {
+  soundOn = !soundOn;
+  $("soundToggleBtn").textContent = soundOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+  if (soundOn) playTone(600);
+};
+$("resetScoresBtn").onclick = () => {
+  showConfirm("Reset all scores?", "All points, streaks, and accuracy stats will be cleared.", () => {
+    teams.forEach(t => { t.score = 0; t.streak = 0; t.bestStreak = 0; t.correct = 0; t.total = 0; });
+    renderLeaderboard();
+    renderHUD();
+    toast("Scores reset to 0.");
+  });
+};
+$("resetDecksBtn").onclick = () => {
+  resetAllDecks();
+  toast("All question decks reshuffled! 🔀");
+};
+
+document.querySelectorAll("[data-players]").forEach(btn => {
+  btn.onclick = () => {
+    numPlayers = +btn.dataset.players;
+    if (currentPlayer >= numPlayers) currentPlayer = 0;
+    document.querySelectorAll("[data-players]").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    renderTeamInputs();
+    renderHUD();
+  };
+});
+
+document.querySelectorAll(".nav-btn[data-mode]").forEach(btn => {
+  btn.onclick = () => startGame(btn.dataset.mode);
+});
+
+// Boot
+resetAllDecks();
+renderTeamInputs();
+renderHUD();
+})();
+</script>
+</body>
+</html>
