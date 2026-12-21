@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MJ10 VOCABULARY SPELLING REVIEWER | The Magical Academy of Words</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --midnight: #0d1326;
+      --midnight-light: #162040;
+      --emerald: #10b981;
+      --burgundy: #881337;
+      --gold: #d4af37;
+      --gold-light: #f3d77c;
+      --purple: #7c3aed;
+      --purple-glow: rgba(124, 58, 237, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1b254b 0%, #0d1326 55%, #070a14 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .font-magic {
+      font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
+      letter-spacing: 0.04em;
+    }
+
+    /* Animated background canvas */
+    #magic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Glass / Enchanted Card */
+    .magic-card {
+      background: linear-gradient(145deg, rgba(22, 32, 64, 0.88), rgba(13, 19, 38, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .magic-card:hover {
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fff1b8 0%, #d4af37 55%, #a8811d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-magic {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-magic:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.55);
+      filter: brightness(1.08);
+    }
+
+    .btn-magic:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #b0891b 100%);
+      color: #0d1326;
+      border: 1px solid #f7e49e;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.55);
+      filter: brightness(1.06);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      border: 1px solid rgba(167, 243, 208, 0.4);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-burgundy {
+      background: linear-gradient(135deg, #881337 0%, #5c0c24 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .btn-burgundy:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.12);
+    }
+
+    /* Choice buttons */
+    .choice-btn {
+      background: rgba(22, 32, 64, 0.85);
+      border: 2px solid rgba(148, 163, 184, 0.28);
+      transition: all 0.18s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: rgba(124, 58, 237, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .choice-btn.correct {
+      background: rgba(16, 185, 129, 0.25) !important;
+      border-color: #10b981 !important;
+      color: #d1fae5 !important;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+    }
+
+    .choice-btn.wrong {
+      background: rgba(136, 19, 55, 0.45) !important;
+      border-color: #fb7185 !important;
+      color: #ffe4e6 !important;
+    }
+
+    .choice-btn.eliminated {
+      opacity: 0.25;
+      pointer-events: none;
+      text-decoration: line-through;
+    }
+
+    /* Flashcard 3D flip */
+    .flashcard-scene {
+      perspective: 1000px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      border-radius: 1.25rem;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Blank highlight */
+    .word-blank {
+      display: inline-block;
+      min-width: 105px;
+      border-bottom: 3px solid var(--gold);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 0 8px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    /* Pulse / float animations */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-soft {
+      animation: floatSoft 3.5s ease-in-out infinite;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeSlide 0.3s ease-out;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1326;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.4);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated magical candles, stars & particles background -->
+  <canvas id="magic-canvas"></canvas>
+
+  <div class="app-layer min-h-screen flex flex-col">
+    <!-- Persistent Top Header -->
+    <header class="sticky top-0 z-30 bg-[#0d1326]/90 backdrop-blur-md border-b border-[#d4af37]/30 px-3 sm:px-6 py-2.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <!-- Brand / Home -->
+        <button onclick="navigate('dashboard')" class="flex items-center gap-2.5 text-left group">
+          <span class="text-2xl sm:text-3xl float-soft">🪄</span>
+          <div>
+            <div class="font-magic text-sm sm:text-base font-bold gold-text leading-tight group-hover:brightness-110">
+              MJ10 SPELLING REVIEWER
+            </div>
+            <div class="text-[11px] text-slate-300 hidden sm:block">
+              The Magical Academy of Words
+            </div>
+          </div>
+        </button>
+
+        <!-- Stats Pills -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5 text-xs sm:text-sm">
+          <button onclick="openNameModal()" title="Click to edit wizard name"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-indigo-950/90 border border-[#d4af37]/40 hover:border-[#d4af37] transition">
+            <span>🧙</span>
+            <span id="hdr-name" class="font-semibold text-amber-200 max-w-[100px] truncate">Young Wizard</span>
+            <span class="text-[10px] text-slate-400">✎</span>
+          </button>
+
+          <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-purple-950/80 border border-purple-500/40" title="Total XP">
+            <span>✨</span>
+            <span id="hdr-xp" class="font-bold text-purple-200">0</span>
+            <span class="text-[10px] text-purple-300">XP</span>
+          </div>
+
+          <div class="hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40" title="Current Rank">
+            <span>🏅</span>
+            <span id="hdr-rank" class="font-semibold text-emerald-200">Novice</span>
+          </div>
+
+          <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-950/80 border border-[#d4af37]/40" title="Words Mastered">
+            <span>📖</span>
+            <span id="hdr-mastered" class="font-bold text-amber-200">0/49</span>
+          </div>
+
+          <!-- Sound Toggle -->
+          <button id="btn-sound" onclick="toggleSound()" title="Toggle Sound Effects"
+            class="px-2.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-600 hover:border-[#d4af37] transition">
+            🔊
+          </button>
+
+          <!-- Teacher Mode -->
+          <button onclick="openTeacherModal()" title="Teacher-Friendly Mode"
+            class="px-2.5 py-1.5 rounded-full bg-rose-950/80 border border-rose-500/40 hover:border-rose-300 text-rose-100 text-xs font-semibold transition">
+            🎓 Teacher
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="app-view" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+      <!-- Views rendered here by JavaScript -->
+    </main>
+
+    <!-- Wizard Mentor Dialogue Bar (Professor Aurelius) -->
+    <footer class="max-w-5xl w-full mx-auto px-3 sm:px-6 pb-5">
+      <div class="magic-card rounded-2xl p-3 sm:p-4 flex items-center gap-3 sm:gap-4 border-[#d4af37]/45">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full bg-gradient-to-br from-purple-700 to-indigo-950 border-2 border-[#d4af37] flex items-center justify-center text-2xl sm:text-3xl shadow-lg">
+          🧙‍♂️
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 mb-0.5">
+            <span class="font-magic text-xs sm:text-sm font-bold text-[#f3d77c]">Professor Aurelius</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-900/70 text-purple-200 border border-purple-500/40">Academy Mentor</span>
+          </div>
+          <p id="mentor-text" class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+            Welcome to the Academy of Words! Your magical journey begins today. Choose a quest to master all 49 confirmed spells!
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Name Edit Modal -->
+  <div id="modal-name" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="magic-card rounded-2xl max-w-md w-full p-6 fade-in">
+      <h3 class="font-magic text-xl font-bold gold-text mb-2">Enter Your Wizard Name</h3>
+      <p class="text-sm text-slate-300 mb-4">Your name will be inscribed on the Academy Roll of Honor.</p>
+      <input id="input-wizard-name" type="text" maxlength="20" placeholder="e.g., Harry, Hermione, Alex"
+        class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-[#d4af37]/50 text-white focus:outline-none focus:border-[#d4af37] mb-4" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modal-name')" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm">Cancel</button>
+        <button onclick="saveWizardName()" class="btn-gold px-5 py-2 rounded-xl font-bold text-sm">Save Name</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Mode Modal -->
+  <div id="modal-teacher" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="magic-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 fade-in">
+      <div class="flex items-center justify-between mb-4 border-b border-[#d4af37]/30 pb-3">
+        <div>
+          <h3 class="font-magic text-xl font-bold gold-text">Teacher-Friendly Dashboard</h3>
+          <p class="text-xs text-slate-300">Performance overview & vocabulary database notes</p>
+        </div>
+        <button onclick="closeModal('modal-teacher')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">✕</button>
+      </div>
+
+      <div id="teacher-content" class="space-y-4 text-sm"></div>
+
+      <div class="mt-6 pt-4 border-t border-slate-700 flex flex-wrap justify-between items-center gap-3">
+        <button onclick="openResetConfirm()" class="btn-burgundy px-4 py-2 rounded-xl text-sm font-semibold text-rose-100">
+          🗑️ Reset Student Progress
+        </button>
+        <button onclick="closeModal('modal-teacher')" class="btn-gold px-5 py-2 rounded-xl text-sm font-bold">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No alert/confirm!) -->
+  <div id="modal-reset" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="magic-card rounded-2xl max-w-sm w-full p-6 border-rose-500/60 fade-in">
+      <h3 class="font-magic text-lg font-bold text-rose-300 mb-2">⚠️ Reset All Progress?</h3>
+      <p class="text-sm text-slate-300 mb-5">
+        This will erase XP, mastered words, achievements, unlocked stages, and the Mistake Notebook from this browser. This action cannot be undone.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modal-reset')" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm">Cancel</button>
+        <button onclick="confirmResetProgress()" class="btn-burgundy px-4 py-2 rounded-xl text-sm font-bold text-white">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Notification Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden px-4 py-3 rounded-xl bg-indigo-950 border border-[#d4af37] text-amber-100 shadow-2xl text-sm font-semibold fade-in"></div>
+
+  <script>
+    /*************************************************************************
+     * 1. COMPLETE 50-WORD VOCABULARY DATABASE (49 CONFIRMED + #5 FLAGGED)
+     *************************************************************************/
+    const VOCAB_DB = [
+      { id: 1, zh: "苗條的", en: "slim", phonetic: "/slɪm/",
+        sentences: ["The little girl is very ______. She is not fat.", "He eats healthy food and exercises to stay ______."],
+        distractors: ["slimm", "slime", "slice"],
+        explanation: "'slim' (s-l-i-m) means thin in an attractive, healthy way. Don't confuse it with 'slime' (黏液) or 'slice' (切片)." },
+      { id: 2, zh: "鎮", en: "town", phonetic: "/taʊn/",
+        sentences: ["My family lives in a small ______ near the mountains.", "There is a nice bakery in the center of the ______."],
+        distractors: ["towne", "tone", "torn"],
+        explanation: "'town' (t-o-w-n) is a small city. 'tone' means sound quality, and 'torn' is the past participle of tear." },
+      { id: 3, zh: "妻子", en: "wife", phonetic: "/waɪf/",
+        sentences: ["Mr. Chen and his ______ go to the park every morning.", "She is a kind ______ and a wonderful mother."],
+        distractors: ["wief", "wiffe", "wide"],
+        explanation: "'wife' (w-i-f-e) is a married woman. Remember the silent 'e' at the end makes the 'i' say its name." },
+      { id: 4, zh: "北方的；向北的", en: "north", phonetic: "/nɔːrθ/",
+        sentences: ["Taipei is in the ______ of Taiwan.", "If you walk ______, you will reach the river."],
+        distractors: ["nort", "noth", "norht"],
+        explanation: "'north' (n-o-r-t-h) is the direction opposite south. Watch the 'r' before 'th'." },
+      { id: 5, zh: "樓的", en: "?", phonetic: "—", flagged: true,
+        sentences: [], distractors: [],
+        explanation: "Entry #5 is incomplete in the supplied source list and is flagged for teacher confirmation. Excluded from scored questions." },
+      { id: 6, zh: "偷", en: "steal", phonetic: "/stiːl/",
+        sentences: ["A bad man tried to ______ a bicycle from the shop.", "It is wrong to ______ things that do not belong to you."],
+        distractors: ["steel", "stele", "stale"],
+        explanation: "'steal' (s-t-e-a-l) means to take something without permission. 'steel' is a strong metal (homophone trap!)." },
+      { id: 7, zh: "價格", en: "price", phonetic: "/praɪs/",
+        sentences: ["The ______ of this new book is 250 dollars.", "What is the ______ of the red jacket?"],
+        distractors: ["prise", "prize", "prace"],
+        explanation: "'price' (p-r-i-c-e) means how much money something costs. 'prize' means an award or gift." },
+      { id: 8, zh: "厚的", en: "thick", phonetic: "/θɪk/",
+        sentences: ["I need a ______ coat because it is very cold today.", "This dictionary is very ______ and heavy."],
+        distractors: ["thik", "thic", "trick"],
+        explanation: "'thick' (t-h-i-c-k) is the opposite of thin. Always use 'ck' after a short vowel sound." },
+      { id: 9, zh: "清新的", en: "fresh", phonetic: "/freʃ/",
+        sentences: ["Open the window to let in some ______ air.", "My grandma buys ______ fruit at the morning market."],
+        distractors: ["fesh", "flesh", "frash"],
+        explanation: "'fresh' (f-r-e-s-h) means clean, cool, or newly picked. Watch the 'r' so you don't write 'flesh' (肉體)." },
+      { id: 10, zh: "廁所；馬桶", en: "toilet", phonetic: "/ˈtɔɪ.lət/",
+        sentences: ["Excuse me, where is the ______?", "Please remember to flush the ______ after using it."],
+        distractors: ["toillet", "tolet", "toilat"],
+        explanation: "'toilet' (t-o-i-l-e-t) has 'oi' in the first syllable and only one 'l'." },
+      { id: 11, zh: "（下巴上的）鬍鬚", en: "beard", phonetic: "/bɪrd/",
+        sentences: ["Santa Claus has a long white ______.", "My uncle grew a short brown ______ on his chin."],
+        distractors: ["bread", "beerd", "baird"],
+        explanation: "'beard' (b-e-a-r-d) is hair on the chin. Don't mix up the letters with 'bread' (麵包)!" },
+      { id: 12, zh: "世界", en: "world", phonetic: "/wɜːrld/",
+        sentences: ["There are many different countries in the ______.", "She wants to travel around the ______ one day."],
+        distractors: ["wold", "word", "worid"],
+        explanation: "'world' (w-o-r-l-d) has an 'l' before 'd'. Without 'l', it becomes 'word' (單字)." },
+      { id: 13, zh: "健康", en: "health", phonetic: "/helθ/",
+        sentences: ["Eating vegetables is good for your ______.", "Good sleep and exercise keep you in great ______."],
+        distractors: ["helth", "healt", "healthe"],
+        explanation: "'health' (h-e-a-l-t-h) comes from 'heal' + 'th', keeping the silent 'a'." },
+      { id: 14, zh: "邀請", en: "invite", phonetic: "/ɪnˈvaɪt/",
+        sentences: ["I will ______ all my classmates to my birthday party.", "Did Tom ______ you to his house this weekend?"],
+        distractors: ["invit", "envite", "inviet"],
+        explanation: "'invite' (i-n-v-i-t-e) starts with 'in-' and ends with a silent 'e'." },
+      { id: 15, zh: "口袋", en: "pocket", phonetic: "/ˈpɑː.kɪt/",
+        sentences: ["He put his keys and coins in his ______.", "My winter jacket has two deep ______ pockets? No, check the front ______!"],
+        distractors: ["pockit", "poket", "pockat"],
+        explanation: "'pocket' (p-o-c-k-e-t) uses 'ck' in the middle and ends with '-et'." },
+      { id: 16, zh: "年輕的", en: "young", phonetic: "/jʌŋ/",
+        sentences: ["The ______ puppy loves to run and play.", "My little sister is too ______ to ride a scooter."],
+        distractors: ["yung", "yong", "yougn"],
+        explanation: "'young' (y-o-u-n-g) has the 'ou' spelling that sounds like short 'u'." },
+      { id: 17, zh: "直的", en: "straight", phonetic: "/streɪt/",
+        sentences: ["Walk ______ ahead for two blocks and turn left.", "Use a ruler to draw a ______ line."],
+        distractors: ["strait", "stright", "straigth"],
+        explanation: "'straight' (s-t-r-a-i-g-h-t) means not curved. Watch the silent 'gh' inside!" },
+      { id: 18, zh: "保齡球", en: "bowling", phonetic: "/ˈboʊ.lɪŋ/",
+        sentences: ["We went ______ on Saturday afternoon and had lots of fun.", "______ is a fun indoor sport played with a heavy ball."],
+        distractors: ["boling", "bowlling", "bowlin"],
+        explanation: "'bowling' (b-o-w-l-i-n-g) is built from 'bowl' + '-ing' with a single 'l'." },
+      { id: 19, zh: "最後", en: "finally", phonetic: "/ˈfaɪ.nəl.i/",
+        sentences: ["After three hours of homework, I ______ finished!", "The bus ______ arrived after we waited for twenty minutes."],
+        distractors: ["finaly", "finelly", "finnally"],
+        explanation: "'finally' (f-i-n-a-l-l-y) = 'final' + 'ly', so it has TWO 'l's in the middle!" },
+      { id: 20, zh: "受歡迎的", en: "popular", phonetic: "/ˈpɑː.pjə.lɚ/",
+        sentences: ["Basketball is a very ______ sport in Taiwan.", "That comic book is ______ with sixth-grade students."],
+        distractors: ["populer", "popullar", "popualr"],
+        explanation: "'popular' (p-o-p-u-l-a-r) ends with '-ar', not '-er'." },
+      { id: 21, zh: "聰明的", en: "clever", phonetic: "/ˈklev.ɚ/",
+        sentences: ["The ______ fox quickly solved the puzzle.", "Amy is very ______; she always gets good ideas."],
+        distractors: ["clevar", "cleaver", "claver"],
+        explanation: "'clever' (c-l-e-v-e-r) means smart and quick-thinking. It ends with '-er'." },
+      { id: 22, zh: "足夠的", en: "enough", phonetic: "/ɪˈnʌf/",
+        sentences: ["We have ______ food for everyone at the party.", "Do you have ______ time to finish the test?"],
+        distractors: ["enugh", "enought", "enouph"],
+        explanation: "'enough' (e-n-o-u-g-h) ends with 'ough', which makes an 'f' sound here." },
+      { id: 23, zh: "問題", en: "problem", phonetic: "/ˈprɑː.bləm/",
+        sentences: ["This math ______ is easy if you read it carefully.", "No ______, I can help you carry those books!"],
+        distractors: ["problam", "probelm", "problom"],
+        explanation: "'problem' (p-r-o-b-l-e-m) ends with '-em'." },
+      { id: 24, zh: "好奇的", en: "curious", phonetic: "/ˈkjʊr.i.əs/",
+        sentences: ["The ______ cat looked inside the empty box.", "Young children are often ______ about how things work."],
+        distractors: ["curous", "curiuos", "cureous"],
+        explanation: "'curious' (c-u-r-i-o-u-s) keeps the 'i' before '-ous'." },
+      { id: 25, zh: "愛說話的", en: "talkative", phonetic: "/ˈtɔː.kə.tɪv/",
+        sentences: ["My parrot is very ______ and greets every visitor.", "The ______ boy talked to his friend all the way home."],
+        distractors: ["talktive", "talketive", "tokative"],
+        explanation: "'talkative' (t-a-l-k-a-t-i-v-e) starts with 'talk' + '-ative'." },
+      { id: 26, zh: "建築物", en: "building", phonetic: "/ˈbɪl.dɪŋ/",
+        sentences: ["Taipei 101 is a very tall ______.", "Our school library is inside the new ______."],
+        distractors: ["bilding", "buiding", "biulding"],
+        explanation: "'building' (b-u-i-l-d-i-n-g) has a silent 'u' right after the 'b'." },
+      { id: 27, zh: "特別的", en: "special", phonetic: "/ˈspeʃ.əl/",
+        sentences: ["Mom cooked a ______ dinner for my birthday.", "You are a very ______ friend to me."],
+        distractors: ["specal", "speical", "speshal"],
+        explanation: "'special' (s-p-e-c-i-a-l) uses '-cial' for the /ʃəl/ sound." },
+      { id: 28, zh: "突然", en: "suddenly", phonetic: "/ˈsʌd.ən.li/",
+        sentences: ["We were walking outside when it ______ started to rain.", "The lights ______ went out during the storm."],
+        distractors: ["sudenly", "suddenley", "suddently"],
+        explanation: "'suddenly' (s-u-d-d-e-n-l-y) has DOUBLE 'd' and ends with '-ly'." },
+      { id: 29, zh: "一起", en: "together", phonetic: "/təˈɡeð.ɚ/",
+        sentences: ["Let's clean up the classroom ______.", "My cousins like to play board games ______."],
+        distractors: ["togeather", "togather", "togethr"],
+        explanation: "'together' (t-o-g-e-t-h-e-r) can be remembered as: to + get + her!" },
+      { id: 30, zh: "遞送；運送", en: "deliver", phonetic: "/dɪˈlɪv.ɚ/",
+        sentences: ["The mail carrier will ______ the package tomorrow.", "Does this pizza shop ______ food to our street?"],
+        distractors: ["delivar", "diliver", "delever"],
+        explanation: "'deliver' (d-e-l-i-v-e-r) has 'e' - 'i' - 'e' in its three syllables." },
+      { id: 31, zh: "緊張的", en: "nervous", phonetic: "/ˈnɝː.vəs/",
+        sentences: ["I felt ______ before giving my speech in class.", "Don't be ______; you studied hard for the exam!"],
+        distractors: ["nervus", "nervouse", "nervos"],
+        explanation: "'nervous' (n-e-r-v-o-u-s) ends with '-ous', a common adjective ending." },
+      { id: 32, zh: "友善的", en: "friendly", phonetic: "/ˈfrend.li/",
+        sentences: ["Our new neighbor is very ______. She always smiles and says hello.", "The ______ dog wagged its tail at the children."],
+        distractors: ["friendley", "freindly", "frendly"],
+        explanation: "'friendly' (f-r-i-e-n-d-l-y) = 'friend' + '-ly'. Remember 'i' before 'e' in friend!" },
+      { id: 33, zh: "女兒", en: "daughter", phonetic: "/ˈdɔː.tɚ/",
+        sentences: ["Mr. Lee has one son and one ______.", "Their ______ loves to paint pictures of animals."],
+        distractors: ["daugther", "dotter", "daugher"],
+        explanation: "'daughter' (d-a-u-g-h-t-e-r) contains the silent 'gh' before 't'." },
+      { id: 34, zh: "危險的", en: "dangerous", phonetic: "/ˈdeɪn.dʒɚ.əs/",
+        sentences: ["Playing with fire is very ______. It can hurt you.", "Swimming in the river during a typhoon is ______."],
+        distractors: ["dangerus", "dangrous", "dangerouse"],
+        explanation: "'dangerous' (d-a-n-g-e-r-o-u-s) = 'danger' + '-ous'." },
+      { id: 35, zh: "校長", en: "principal", phonetic: "/ˈprɪn.sə.pəl/",
+        sentences: ["The school ______ welcomed all the students during the opening ceremony.", "Our ______ is kind and knows every student's name."],
+        distractors: ["principle", "principel", "principall"],
+        explanation: "'principal' (p-r-i-n-c-i-p-a-l) means school leader (tip: the princiPAL is your PAL!)." },
+      { id: 36, zh: "慷慨的", en: "generous", phonetic: "/ˈdʒen.ɚ.əs/",
+        sentences: ["My grandma is very ______ and shares her cookies with everyone.", "It was ______ of him to lend me his umbrella."],
+        distractors: ["generus", "genrous", "jenerous"],
+        explanation: "'generous' (g-e-n-e-r-o-u-s) starts with soft 'g' and ends with '-ous'." },
+      { id: 37, zh: "小心的；謹慎的", en: "careful", phonetic: "/ˈker.fəl/",
+        sentences: ["Be ______ when you cross the busy road.", "She is very ______ when she carries the glass bowl."],
+        distractors: ["carefull", "carful", "carefal"],
+        explanation: "'careful' (c-a-r-e-f-u-l) keeps the 'e' in 'care', and ends with only ONE 'l'." },
+      { id: 38, zh: "困難的", en: "difficult", phonetic: "/ˈdɪf.ə.kəlt/",
+        sentences: ["Learning to play the violin can be ______ at first.", "That puzzle was ______ but we finished it together."],
+        distractors: ["dificult", "difficault", "difficalt"],
+        explanation: "'difficult' (d-i-f-f-i-c-u-l-t) has TWO 'f's and ends with '-ult'." },
+      { id: 39, zh: "重要的", en: "important", phonetic: "/ɪmˈpɔːr.tənt/",
+        sentences: ["Drinking enough water every day is very ______.", "Please listen carefully to this ______ message."],
+        distractors: ["importent", "imporant", "importnat"],
+        explanation: "'important' (i-m-p-o-r-t-a-n-t) ends with '-ant', not '-ent'." },
+      { id: 40, zh: "不同的", en: "different", phonetic: "/ˈdɪf.ɚ.ənt/",
+        sentences: ["The two dresses are ______ in color and style.", "My brother and I have very ______ hobbies."],
+        distractors: ["diferent", "differant", "diffrent"],
+        explanation: "'different' (d-i-f-f-e-r-e-n-t) has TWO 'f's and ends with '-ent'." },
+      { id: 41, zh: "海灘", en: "beach", phonetic: "/biːtʃ/",
+        sentences: ["In summer, we love to build sandcastles at the ______.", "Let's go to the ______ and watch the sunset."],
+        distractors: ["beech", "bech", "bach"],
+        explanation: "'beach' (b-e-a-c-h) is the sandy shore by the sea. 'beech' is a kind of tree." },
+      { id: 42, zh: "有趣的", en: "interesting", phonetic: "/ˈɪn.trɪ.stɪŋ/",
+        sentences: ["We read a very ______ story about dragons in English class.", "That science museum has many ______ exhibits."],
+        distractors: ["intresting", "intersting", "interestin"],
+        explanation: "'interesting' (i-n-t-e-r-e-s-t-i-n-g) keeps the 'e's in 'interest' + '-ing'." },
+      { id: 43, zh: "舒服的", en: "comfortable", phonetic: "/ˈkʌm.fɚ.tə.bəl/",
+        sentences: ["This sofa is so soft and ______.", "Make sure you wear ______ shoes for our hiking trip."],
+        distractors: ["comfertable", "comfortible", "comftable"],
+        explanation: "'comfortable' (c-o-m-f-o-r-t-a-b-l-e) = 'comfort' + '-able'." },
+      { id: 44, zh: "消失", en: "disappear", phonetic: "/ˌdɪs.əˈpɪr/",
+        sentences: ["The magician waved his wand and made the coin ______.", "Dark clouds made the moon ______ from the sky."],
+        distractors: ["disapear", "dissappear", "disappeer"],
+        explanation: "'disappear' (d-i-s-a-p-p-e-a-r) = 'dis-' (one s) + 'appear' (two p's)!" },
+      { id: 45, zh: "接（人）；接送", en: "pick up", phonetic: "/pɪk ʌp/",
+        sentences: ["Dad will ______ me ______ after school at 4:00 PM.", "Wait a moment! I need to ______ my sister from the station."],
+        distractors: ["pik up", "pick ap", "pek up"],
+        explanation: "'pick up' is a phrasal verb meaning to collect someone or lift something." },
+      { id: 46, zh: "排球", en: "volleyball", phonetic: "/ˈvɑː.li.bɔːl/",
+        sentences: ["Our class plays ______ on the school court every Friday.", "She jumped high to hit the ______ over the net."],
+        distractors: ["voleyball", "vollyball", "volleball"],
+        explanation: "'volleyball' (v-o-l-l-e-y-b-a-l-l) = 'volley' (double l, ey) + 'ball'." },
+      { id: 47, zh: "溫泉", en: "hot spring", phonetic: "/hɑːt sprɪŋ/",
+        sentences: ["Beitou is famous for its warm and relaxing ______.", "In winter, many families love to visit a ______."],
+        distractors: ["hot sping", "hat spring", "hot sprin"],
+        explanation: "'hot spring' is two words: 'hot' + 'spring' (泉水)." },
+      { id: 48, zh: "垃圾", en: "garbage", phonetic: "/ˈɡɑːr.bɪdʒ/",
+        sentences: ["Please put your ______ into the trash can.", "The truck comes every evening to collect the ______."],
+        distractors: ["garbige", "garbege", "garbadge"],
+        explanation: "'garbage' (g-a-r-b-a-g-e) ends with '-age'." },
+      { id: 49, zh: "即食的；速成的", en: "instant", phonetic: "/ˈɪn.stənt/",
+        sentences: ["We cooked a bowl of ______ noodles for a quick snack.", "He sent an ______ message to his friend."],
+        distractors: ["instent", "instat", "instint"],
+        explanation: "'instant' (i-n-s-t-a-n-t) ends with '-ant' and means happening right away." },
+      { id: 50, zh: "裝飾", en: "decorate", phonetic: "/ˈdek.ə.reɪt/",
+        sentences: ["Let's ______ the classroom with colorful stars for the party.", "We always ______ our tree together in December."],
+        distractors: ["decorat", "decorete", "decarate"],
+        explanation: "'decorate' (d-e-c-o-r-a-t-e) ends with '-ate'." }
+    ];
+    // Fix clean sentence for #15 (pocket)
+    VOCAB_DB.find(w => w.id === 15).sentences[1] = "She kept a shiny coin safely inside her front ______.";
+    // Fix clean sentence for #45 (pick up) so there's 1 clear blank
+    VOCAB_DB.find(w => w.id === 45).sentences = [
+      "Wait a moment! I need to ______ my sister from the station.",
+      "Can you ______ Mom at the train station after work?"
+    ];
+
+    const ACTIVE_WORDS = VOCAB_DB.filter(w => !w.flagged); // 49 confirmed words
+
+    /*************************************************************************
+     * 2. MAGICAL POWERS & CASTLE STAGES CONFIG
+     *************************************************************************/
+    const POWERS_CONFIG = [
+      { id: "wisdom", name: "Spell of Wisdom", icon: "📜", unlockXP: 0, maxCharges: 3, desc: "Reveals a helpful hint or Chinese meaning." },
+      { id: "timeTurner", name: "Time Turner", icon: "⏳", unlockXP: 50, maxCharges: 2, desc: "Adds +10 seconds to the question timer." },
+      { id: "goldenQuill", name: "Golden Quill", icon: "🪶", unlockXP: 120, maxCharges: 2, desc: "Eliminates 1 incorrect answer choice." },
+      { id: "phoenix", name: "Phoenix Protection", icon: "🔥", unlockXP: 250, maxCharges: 1, desc: "Protects you from 1 wrong answer penalty." },
+      { id: "cloak", name: "Invisible Cloak", icon: "🧥", unlockXP: 400, maxCharges: 1, desc: "Temporarily hides 2 distracting choices." },
+      { id: "wand", name: "Legendary Wand", icon: "⚡", unlockXP: 600, maxCharges: 2, desc: "Grants a 2x XP multiplier for this question!" }
+    ];
+
+    const STAGES_CONFIG = [
+      { id: "hall", name: "The Entrance Hall", icon: "🏰", mode: "dashboard", diff: "Welcome", reqXP: 0, desc: "Begin your adventure at the Academy." },
+      { id: "classroom", name: "The Enchanted Classroom", icon: "📚", mode: "game1", diff: "Beginner", reqXP: 0, desc: "Game 1: Chinese clue → English word (10 Qs)." },
+      { id: "potion", name: "The Potion Laboratory", icon: "🧪", mode: "game2", diff: "Easy–Int.", reqXP: 50, desc: "Game 2: Beat the 20s timer on spelling (10 Qs)." },
+      { id: "library", name: "The Magical Library", icon: "🕯️", mode: "game3", diff: "Intermediate", reqXP: 120, desc: "Game 3: MAIN MODE — Context Clues (15 Qs)." },
+      { id: "duel", name: "The Dueling Chamber", icon: "⚔️", mode: "game4", diff: "Advanced", reqXP: 220, desc: "Game 4: Duel the Dark Wizard with streaks!" },
+      { id: "forest", name: "The Forbidden Forest", icon: "🌲", mode: "forest", diff: "Practice", reqXP: 280, desc: "Random Practice across all 49 words." },
+      { id: "tower", name: "Grand Examination Tower", icon: "👑", mode: "game5", diff: "Expert", reqXP: 380, desc: "Game 5: Final Exam — all 49 words, no duplicates." }
+    ];
+
+    const MENTOR_LINES = {
+      welcome: "Welcome to the Academy of Words! Your magical journey begins today.",
+      correct: [
+        "Excellent spellwork! Your spelling is flawless!",
+        "Brilliant! The candles glow brighter with your wisdom.",
+        "Well done, young wizard! Another word mastered!"
+      ],
+      wrong: [
+        "Not quite, young wizard! Study the correct spelling and try again.",
+        "A tiny slip of the wand! Remember this spelling in your notebook.",
+        "Courage! Every mistake is a step toward mastery."
+      ],
+      streak: "Magnificent! Your magical powers are growing stronger!",
+      complete: "Congratulations! Another chapter of your magical education is complete!",
+      exam: "Only the strongest minds can pass the Grand Wizard Examination! Stay focused!"
+    };
+
+    /*************************************************************************
+     * 3. STATE MANAGEMENT & LOCALSTORAGE
+     *************************************************************************/
+    const STORAGE_KEY = "mj10_wizard_spelling_v1";
+
+    function defaultState() {
+      return {
+        wizardName: "Young Wizard",
+        xp: 0,
+        soundOn: true,
+        totalAnswered: 0,
+        totalCorrect: 0,
+        bestStreak: 0,
+        masteredIds: [],        // Array of vocab word IDs answered correctly
+        mistakes: {},           // { wordId: { count: n, last: timestamp } }
+        completedModes: [],     // ['game1', 'game2', ...]
+        legendaryUnlocked: false
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+      updateHeader();
+    }
+
+    function getRank(xp) {
+      if (xp >= 1500) return "Grand Master";
+      if (xp >= 900) return "Master Wizard";
+      if (xp >= 500) return "Spellcaster";
+      if (xp >= 200) return "Apprentice";
+      if (xp >= 60) return "Acolyte";
+      return "Novice";
+    }
+
+    function updateHeader() {
+      document.getElementById("hdr-name").textContent = state.wizardName || "Young Wizard";
+      document.getElementById("hdr-xp").textContent = state.xp;
+      document.getElementById("hdr-rank").textContent = getRank(state.xp);
+      document.getElementById("hdr-mastered").textContent = `${state.masteredIds.length}/${ACTIVE_WORDS.length}`;
+      document.getElementById("btn-sound").textContent = state.soundOn ? "🔊" : "🔇";
+    }
+
+    function setMentor(text) {
+      const el = document.getElementById("mentor-text");
+      if (el) el.textContent = text;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    /*************************************************************************
+     * 4. WEB AUDIO API SYNTHESIZED SOUND EFFECTS
+     *************************************************************************/
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, startOffset, duration, type = "sine", volume = 0.12) {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function sfxCorrect() {
+      playTone(523.25, 0, 0.18, "triangle", 0.12);
+      playTone(659.25, 0.08, 0.2, "triangle", 0.12);
+      playTone(783.99, 0.16, 0.28, "sine", 0.13);
+      playTone(1046.5, 0.24, 0.35, "sine", 0.1);
+    }
+
+    function sfxWrong() {
+      playTone(220, 0, 0.2, "sawtooth", 0.07);
+      playTone(185, 0.12, 0.28, "sawtooth", 0.07);
+    }
+
+    function sfxComplete() {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+        playTone(f, i * 0.09, 0.45, "triangle", 0.11);
+      });
+    }
+
+    function sfxUnlock() {
+      playTone(880, 0, 0.2, "sine", 0.1);
+      playTone(1174.66, 0.1, 0.35, "sine", 0.12);
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      saveState();
+      if (state.soundOn) sfxUnlock();
+      showToast(state.soundOn ? "Sound Effects: ON" : "Sound Effects: OFF");
+    }
+
+    /*************************************************************************
+     * 5. UTILITIES
+     *************************************************************************/
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    /*************************************************************************
+     * 6. MODAL HANDLERS & TEACHER MODE
+     *************************************************************************/
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function openNameModal() {
+      document.getElementById("input-wizard-name").value = state.wizardName;
+      openModal("modal-name");
+      setTimeout(() => document.getElementById("input-wizard-name").focus(), 50);
+    }
+
+    function saveWizardName() {
+      const val = document.getElementById("input-wizard-name").value.trim();
+      state.wizardName = val || "Young Wizard";
+      saveState();
+      closeModal("modal-name");
+      sfxUnlock();
+      showToast(`Welcome, ${state.wizardName}!`);
+    }
+
+    function openTeacherModal() {
+      const acc = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+      const missedEntries = Object.entries(state.mistakes)
+        .map(([id, info]) => ({ word: VOCAB_DB.find(w => w.id === Number(id)), count: info.count }))
+        .filter(e => e.word)
+        .sort((a, b) => b.count - a.count);
+
+      const html = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3 text-center">
+            <div class="text-xs text-slate-400">Answered</div>
+            <div class="text-xl font-bold text-white">${state.totalAnswered}</div>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3 text-center">
+            <div class="text-xs text-slate-400">Accuracy</div>
+            <div class="text-xl font-bold text-emerald-400">${acc}%</div>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3 text-center">
+            <div class="text-xs text-slate-400">Mastered</div>
+            <div class="text-xl font-bold text-amber-300">${state.masteredIds.length}/49</div>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3 text-center">
+            <div class="text-xs text-slate-400">Best Streak</div>
+            <div class="text-xl font-bold text-purple-300">${state.bestStreak}</div>
+          </div>
+        </div>
+
+        <div class="bg-amber-950/50 border border-amber-500/40 rounded-xl p-3.5">
+          <div class="font-bold text-amber-200 mb-1">⚠️ Database Note — Entry #5 Flagged</div>
+          <p class="text-xs text-amber-100/90 leading-relaxed">
+            Entry #5 (<strong>樓的</strong>) is incomplete in the supplied source vocabulary list (English translation missing).
+            It is marked <em>Pending Teacher Confirmation</em> and excluded from all scored questions until confirmed.
+            All other <strong>49 words</strong> are fully active.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-200 mb-2">Frequently Missed Words</h4>
+          ${missedEntries.length === 0
+            ? `<p class="text-xs text-slate-400 italic">No missed words recorded yet. Great job!</p>`
+            : `<div class="max-h-48 overflow-y-auto space-y-1.5 pr-1">
+                ${missedEntries.map(e => `
+                  <div class="flex items-center justify-between bg-slate-900/70 border border-slate-700/70 rounded-lg px-3 py-2 text-xs">
+                    <div>
+                      <span class="font-bold text-white">${e.word.en}</span>
+                      <span class="text-slate-400 ml-2">${e.word.zh}</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-rose-900/70 text-rose-200 font-semibold">Missed ${e.count}×</span>
+                  </div>
+                `).join("")}
+              </div>`
+          }
+        </div>
+      `;
+      document.getElementById("teacher-content").innerHTML = html;
+      openModal("modal-teacher");
+    }
+
+    function openResetConfirm() {
+      openModal("modal-reset");
+    }
+
+    function confirmResetProgress() {
+      state = defaultState();
+      saveState();
+      closeModal("modal-reset");
+      closeModal("modal-teacher");
+      navigate("dashboard");
+      showToast("All student progress has been reset.");
+    }
+
+    /*************************************************************************
+     * 7. NAVIGATION & VIEWS
+     *************************************************************************/
+    let activeTimer = null;
+    let gameSession = null;
+
+    function stopTimer() {
+      if (activeTimer) {
+        clearInterval(activeTimer);
+        activeTimer = null;
+      }
+    }
+
+    function navigate(view) {
+      stopTimer();
+      const container = document.getElementById("app-view");
+      if (view === "dashboard") renderDashboard(container);
+      else if (view === "map") renderCastleMap(container);
+      else if (view === "spells") renderSpellCollection(container);
+      else if (view === "achievements") renderAchievements(container);
+      else if (view === "mistakes") renderMistakes(container);
+      else if (view === "flashcards") renderFlashcards(container);
+      else if (["game1", "game2", "game3", "game4", "game5", "forest", "practiceMistakes"].includes(view)) {
+        startGame(view);
+      }
+    }
+
+    /* ---------- DASHBOARD ---------- */
+    function renderDashboard(el) {
+      setMentor(MENTOR_LINES.welcome);
+      const pct = Math.round((state.masteredIds.length / ACTIVE_WORDS.length) * 100);
+      const unlockedPowers = POWERS_CONFIG.filter(p => state.xp >= p.unlockXP).length;
+      const unlockedStages = STAGES_CONFIG.filter(s => state.xp >= s.reqXP).length;
+
+      el.innerHTML = `
+        <section class="fade-in space-y-6">
+          <!-- Hero Banner -->
+          <div class="magic-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+            <div class="inline-block px-4 py-1 rounded-full bg-purple-900/60 border border-[#d4af37]/40 text-xs sm:text-sm font-semibold text-amber-200 mb-3">
+              ✨ Welcome, ${state.wizardName}! ✨
+            </div>
+            <h1 class="font-magic text-3xl sm:text-5xl font-extrabold gold-text mb-2 leading-tight">
+              MJ10 VOCABULARY<br class="sm:hidden" /> SPELLING REVIEWER
+            </h1>
+            <p class="text-sm sm:text-lg text-purple-200 italic font-magic mb-6">
+              The Magical Academy of Words: A Wizard's Spelling Quest
+            </p>
+
+            <!-- Quest Progress Bar -->
+            <div class="max-w-lg mx-auto mb-6">
+              <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+                <span>Quest Mastery Progress</span>
+                <span class="font-bold text-amber-300">${state.masteredIds.length} / 49 Words (${pct}%)</span>
+              </div>
+              <div class="w-full h-3.5 rounded-full bg-slate-900/90 border border-[#d4af37]/40 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-purple-500 via-emerald-400 to-[#d4af37] transition-all duration-500" style="width:${pct}%"></div>
+              </div>
+            </div>
+
+            <!-- Quick Overview Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
+              <div class="bg-slate-900/60 border border-[#d4af37]/25 rounded-2xl p-3">
+                <div class="text-xs text-slate-400">Wizard Rank</div>
+                <div class="font-magic font-bold text-amber-200 text-sm sm:text-base mt-0.5">${getRank(state.xp)}</div>
+              </div>
+              <div class="bg-slate-900/60 border border-[#d4af37]/25 rounded-2xl p-3">
+                <div class="text-xs text-slate-400">Magical Powers</div>
+                <div class="font-bold text-purple-300 text-sm sm:text-base mt-0.5">${unlockedPowers} / ${POWERS_CONFIG.length}</div>
+              </div>
+              <div class="bg-slate-900/60 border border-[#d4af37]/25 rounded-2xl p-3">
+                <div class="text-xs text-slate-400">Castle Locations</div>
+                <div class="font-bold text-emerald-300 text-sm sm:text-base mt-0.5">${unlockedStages} / ${STAGES_CONFIG.length}</div>
+              </div>
+              <div class="bg-slate-900/60 border border-[#d4af37]/25 rounded-2xl p-3">
+                <div class="text-xs text-slate-400">Mistake Notebook</div>
+                <div class="font-bold text-rose-300 text-sm sm:text-base mt-0.5">${Object.keys(state.mistakes).length} Words</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary 6 Dashboard Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <button onclick="navigate('map')" class="btn-gold rounded-2xl p-5 text-left flex items-center gap-4">
+              <span class="text-4xl">🏰</span>
+              <div>
+                <div class="font-magic font-bold text-base sm:text-lg">1. START YOUR QUEST</div>
+                <div class="text-xs opacity-80 font-medium">Enter the Castle & 5 Game Modes</div>
+              </div>
+            </button>
+
+            <button onclick="navigate('game1')" class="btn-magic rounded-2xl p-5 text-left flex items-center gap-4 text-white">
+              <span class="text-4xl">📚</span>
+              <div>
+                <div class="font-magic font-bold text-base sm:text-lg">2. SPELLING CLASSROOM</div>
+                <div class="text-xs text-purple-100/80">Game 1 Beginner & Vocabulary</div>
+              </div>
+            </button>
+
+            <button onclick="navigate('spells')" class="magic-card rounded-2xl p-5 text-left flex items-center gap-4 hover:bg-purple-950/50 transition">
+              <span class="text-4xl">🪄</span>
+              <div>
+                <div class="font-magic font-bold text-base sm:text-lg text-amber-200">3. MAGIC SPELL COLLECTION</div>
+                <div class="text-xs text-slate-300">6 Unlockable Magical Powers</div>
+              </div>
+            </button>
+
+            <button onclick="navigate('flashcards')" class="magic-card rounded-2xl p-5 text-left flex items-center gap-4 hover:bg-emerald-950/40 transition">
+              <span class="text-4xl">🃏</span>
+              <div>
+                <div class="font-magic font-bold text-base sm:text-lg text-emerald-300">4. FLASHCARDS & PRONUNCIATION</div>
+                <div class="text-xs text-slate-300">Study all 49 words + phonetic guide</div>
+              </div>
+            </button>
+
+            <button onclick="navigate('achievements')" class="magic-card rounded-2xl p-5 text-left flex items-center gap-4 hover:bg-amber-950/30 transition">
+              <span class="text-4xl">🏆</span>
+              <div>
+                <div class="font-magic font-bold text-base sm:text-lg text-amber-300">5. MY ACHIEVEMENTS</div>
+                <div class="text-xs text-slate-300">Badges, XP & Progress Tracker</div>
+              </div>
+            </button>
+
+            <button onclick="navigate('mistakes')" class="btn-burgundy rounded-2xl p-5 text-left flex items-center gap-4 text-white">
+              <span class="text-4xl">📕</span>
+              <div>
+                <div class="font-magic font-bold text-base sm:text-lg">6. REVIEW MISTAKES</div>
+                <div class="text-xs text-rose-100/80">Practice missed words & grow stronger</div>
+              </div>
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ---------- CASTLE MAP (7 STAGES) ---------- */
+    function renderCastleMap(el) {
+      setMentor("Choose your destination in the castle. Earn XP to unlock deeper magical chambers!");
+      el.innerHTML = `
+        <section class="fade-in space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-magic text-2xl sm:text-3xl font-bold gold-text">Castle Map & Quests</h2>
+              <p class="text-xs sm:text-sm text-slate-300">7 enchanted locations — progress from beginner to Grand Master.</p>
+            </div>
+            <button onclick="navigate('dashboard')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm">← Back Home</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${STAGES_CONFIG.map((s, idx) => {
+              const unlocked = state.xp >= s.reqXP;
+              const completed = state.completedModes.includes(s.mode);
+              return `
+                <div class="magic-card rounded-2xl p-5 flex flex-col justify-between transition ${unlocked ? "" : "opacity-60 grayscale"}">
+                  <div>
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="text-3xl">${unlocked ? s.icon : "🔒"}</span>
+                      <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${
+                        completed ? "bg-emerald-900/80 text-emerald-200 border border-emerald-500/40"
+                        : unlocked ? "bg-purple-900/80 text-purple-200 border border-purple-400/40"
+                        : "bg-slate-800 text-slate-400 border border-slate-600"
+                      }">
+                        ${completed ? "✓ Completed" : unlocked ? s.diff : `Requires ${s.reqXP} XP`}
+                      </span>
+                    </div>
+                    <div class="text-xs text-amber-300 font-semibold mb-0.5">Stage ${idx + 1}</div>
+                    <h3 class="font-magic text-lg font-bold text-white mb-1">${s.name}</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">${s.desc}</p>
+                  </div>
+                  <button ${unlocked ? `onclick="navigate('${s.mode}')"` : "disabled"}
+                    class="w-full py-2.5 rounded-xl font-bold text-sm ${unlocked ? "btn-magic text-white" : "bg-slate-800 text-slate-500 cursor-not-allowed"}">
+                    ${unlocked ? (s.mode === "dashboard" ? "You Are Here" : "Enter Chamber →") : `🔒 Locked (${s.reqXP} XP)`}
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ---------- MAGICAL POWERS COLLECTION ---------- */
+    function renderSpellCollection(el) {
+      setMentor("These 6 ancient spells aid you during quizzes and duels. Earn more XP to unlock them all!");
+      el.innerHTML = `
+        <section class="fade-in space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-magic text-2xl sm:text-3xl font-bold gold-text">Magic Spell Collection</h2>
+              <p class="text-xs sm:text-sm text-slate-300">Unlock powerful spells with XP and use them during any game mode.</p>
+            </div>
+            <button onclick="navigate('dashboard')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm">← Back Home</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${POWERS_CONFIG.map(p => {
+              const unlocked = state.xp >= p.unlockXP;
+              return `
+                <div class="magic-card rounded-2xl p-5 ${unlocked ? "" : "opacity-65"}">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-4xl">${unlocked ? p.icon : "🔒"}</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full ${unlocked ? "bg-emerald-900/70 text-emerald-200" : "bg-slate-800 text-slate-400"}">
+                      ${unlocked ? `Unlocked • ${p.maxCharges}/game` : `Unlock at ${p.unlockXP} XP`}
+                    </span>
+                  </div>
+                  <h3 class="font-magic text-lg font-bold ${unlocked ? "gold-text" : "text-slate-300"} mb-1">${p.name}</h3>
+                  <p class="text-xs text-slate-300 leading-relaxed">${p.desc}</p>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ---------- ACHIEVEMENTS ---------- */
+    function renderAchievements(el) {
+      const acc = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+      const badges = [
+        { icon: "🌟", name: "First Spell", desc: "Answer your first question correctly", ok: state.totalCorrect >= 1 },
+        { icon: "🔥", name: "Hot Streak", desc: "Reach a streak of 5 correct answers", ok: state.bestStreak >= 5 },
+        { icon: "📚", name: "Classroom Graduate", desc: "Complete Game 1", ok: state.completedModes.includes("game1") },
+        { icon: "🧪", name: "Potion Brewer", desc: "Complete Game 2", ok: state.completedModes.includes("game2") },
+        { icon: "🕯️", name: "Library Scholar", desc: "Complete Game 3 (Main Mode)", ok: state.completedModes.includes("game3") },
+        { icon: "⚔️", name: "Duel Champion", desc: "Defeat the Dark Wizard in Game 4", ok: state.completedModes.includes("game4") },
+        { icon: "📖", name: "Word Collector", desc: "Master at least 25 of the 49 words", ok: state.masteredIds.length >= 25 },
+        { icon: "👑", name: "Legendary Wizard", desc: "Hit a 10-streak in the Final Exam", ok: state.legendaryUnlocked }
+      ];
+
+      el.innerHTML = `
+        <section class="fade-in space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-magic text-2xl sm:text-3xl font-bold gold-text">My Achievements</h2>
+              <p class="text-xs sm:text-sm text-slate-300">Track your magical growth and unlocked badges.</p>
+            </div>
+            <button onclick="navigate('dashboard')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm">← Back Home</button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="magic-card rounded-2xl p-4 text-center">
+              <div class="text-xs text-slate-400">Total XP</div>
+              <div class="text-2xl font-bold text-purple-300">${state.xp}</div>
+            </div>
+            <div class="magic-card rounded-2xl p-4 text-center">
+              <div class="text-xs text-slate-400">Accuracy</div>
+              <div class="text-2xl font-bold text-emerald-300">${acc}%</div>
+            </div>
+            <div class="magic-card rounded-2xl p-4 text-center">
+              <div class="text-xs text-slate-400">Words Mastered</div>
+              <div class="text-2xl font-bold text-amber-300">${state.masteredIds.length}/49</div>
+            </div>
+            <div class="magic-card rounded-2xl p-4 text-center">
+              <div class="text-xs text-slate-400">Best Streak</div>
+              <div class="text-2xl font-bold text-rose-300">${state.bestStreak}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${badges.map(b => `
+              <div class="magic-card rounded-2xl p-4 text-center ${b.ok ? "border-[#d4af37]/70" : "opacity-50 grayscale"}">
+                <div class="text-4xl mb-2">${b.ok ? b.icon : "🔒"}</div>
+                <div class="font-magic font-bold text-sm text-amber-200 mb-1">${b.name}</div>
+                <div class="text-xs text-slate-300">${b.desc}</div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ---------- MISTAKE NOTEBOOK ---------- */
+    function renderMistakes(el) {
+      const entries = Object.entries(state.mistakes)
+        .map(([id, info]) => ({ word: VOCAB_DB.find(w => w.id === Number(id)), count: info.count }))
+        .filter(e => e.word)
+        .sort((a, b) => b.count - a.count);
+
+      setMentor(entries.length
+        ? "Every wise wizard reviews their mistakes. Practice these words to turn them into mastered spells!"
+        : "Your Mistake Notebook is spotless! Try a new quest in the Castle Map.");
+
+      el.innerHTML = `
+        <section class="fade-in space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-magic text-2xl sm:text-3xl font-bold gold-text">Mistake Notebook</h2>
+              <p class="text-xs sm:text-sm text-slate-300">Words you answered incorrectly are automatically saved here for practice.</p>
+            </div>
+            <div class="flex gap-2">
+              ${entries.length ? `<button onclick="navigate('practiceMistakes')" class="btn-emerald px-4 py-2 rounded-xl text-sm font-bold text-white">Practice Mistakes (${entries.length})</button>` : ""}
+              <button onclick="navigate('dashboard')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm">← Back Home</button>
+            </div>
+          </div>
+
+          ${entries.length === 0
+            ? `<div class="magic-card rounded-2xl p-10 text-center">
+                 <div class="text-5xl mb-3">✨</div>
+                 <h3 class="font-magic text-xl text-emerald-300 font-bold mb-1">No Mistakes Recorded!</h3>
+                 <p class="text-sm text-slate-300 mb-5">You are doing wonderfully. Ready for another challenge?</p>
+                 <button onclick="navigate('map')" class="btn-gold px-6 py-2.5 rounded-xl font-bold text-sm">Open Castle Map</button>
+               </div>`
+            : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${entries.map(e => `
+                  <div class="magic-card rounded-2xl p-4 border-rose-500/40">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-bold text-lg text-white">${e.word.en}</span>
+                      <span class="text-xs px-2 py-0.5 rounded-full bg-rose-900/80 text-rose-200 font-semibold">Missed ${e.count}×</span>
+                    </div>
+                    <div class="text-sm text-amber-200 mb-1">${e.word.zh} <span class="text-xs text-slate-400">${e.word.phonetic}</span></div>
+                    <p class="text-xs text-slate-300">${e.word.explanation}</p>
+                  </div>
+                `).join("")}
+              </div>`
+          }
+        </section>
+      `;
+    }
+
+    /* ---------- FLASHCARDS ---------- */
+    let fcIndex = 0;
+    function renderFlashcards(el) {
+      setMentor("Click any flashcard to flip it and reveal the English spelling, pronunciation, and example sentence.");
+      const word = VOCAB_DB[fcIndex];
+      const isFlipped = false;
+
+      el.innerHTML = `
+        <section class="fade-in max-w-xl mx-auto space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-magic text-2xl font-bold gold-text">Vocabulary Flashcards</h2>
+              <p class="text-xs text-slate-300">Card ${fcIndex + 1} of ${VOCAB_DB.length}</p>
+            </div>
+            <button onclick="navigate('dashboard')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm">← Back Home</button>
+          </div>
+
+          <div class="flashcard-scene">
+            <div id="fc-inner" class="flashcard-inner ${isFlipped ? "flipped" : ""}" onclick="this.classList.toggle('flipped')">
+              <!-- Front: Chinese -->
+              <div class="flashcard-face magic-card border-[#d4af37]/60 text-center">
+                <div class="text-xs uppercase tracking-widest text-purple-300 mb-2">Entry #${word.id} • Traditional Chinese</div>
+                <div class="text-4xl sm:text-5xl font-bold text-white mb-4">${word.zh}</div>
+                ${word.flagged
+                  ? `<div class="px-3 py-1 rounded-full bg-amber-900/70 text-amber-200 text-xs border border-amber-500/40">Pending Teacher Confirmation</div>`
+                  : `<div class="text-xs text-slate-400">Tap card to reveal English spelling</div>`
+                }
+              </div>
+              <!-- Back: English -->
+              <div class="flashcard-face flashcard-back magic-card border-emerald-400/60 text-center bg-emerald-950/40">
+                ${word.flagged
+                  ? `<div class="text-xl font-bold text-amber-300 mb-2">⚠️ Pending Confirmation</div>
+                     <p class="text-sm text-slate-200">${word.explanation}</p>`
+                  : `<div class="text-3xl sm:text-4xl font-bold text-emerald-300 mb-1">${word.en}</div>
+                     <div class="text-sm text-purple-200 mb-3">${word.phonetic}</div>
+                     <p class="text-xs sm:text-sm text-slate-200 italic mb-2">"${word.sentences[0].replace("______", word.en)}"</p>
+                     <p class="text-xs text-amber-200/90">${word.explanation}</p>`
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button onclick="fcStep(-1)" class="btn-magic px-5 py-2.5 rounded-xl font-bold text-sm text-white">← Prev</button>
+            <button onclick="fcRandom()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold">🔀 Random</button>
+            <button onclick="fcStep(1)" class="btn-magic px-5 py-2.5 rounded-xl font-bold text-sm text-white">Next →</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function fcStep(dir) {
+      fcIndex = (fcIndex + dir + VOCAB_DB.length) % VOCAB_DB.length;
+      renderFlashcards(document.getElementById("app-view"));
+    }
+
+    function fcRandom() {
+      fcIndex = Math.floor(Math.random() * VOCAB_DB.length);
+      renderFlashcards(document.getElementById("app-view"));
+    }
+
+    /*************************************************************************
+     * 8. FIVE PROGRESSIVE GAME MODES + PRACTICE MODES
+     *************************************************************************/
+    const GAME_META = {
+      game1: { title: "The Enchanted Classroom", subtitle: "Game 1 • Beginner", icon: "📚", count: 10, baseXP: 10, timer: 0, showZh: true, showSentence: false, autoHint: true },
+      game2: { title: "The Spelling Potion Lab", subtitle: "Game 2 • Easy–Intermediate", icon: "🧪", count: 10, baseXP: 15, timer: 20, showZh: true, showSentence: false, autoHint: true },
+      game3: { title: "The Enchanted Library", subtitle: "Game 3 • Context Clue Challenge", icon: "🕯️", count: 15, baseXP: 20, timer: 0, showZh: false, showSentence: true, autoHint: false },
+      game4: { title: "The Magical Dueling Chamber", subtitle: "Game 4 • Advanced Duel", icon: "⚔️", count: 10, baseXP: 25, timer: 30, showZh: true, showSentence: true, autoHint: true },
+      game5: { title: "Grand Wizard Examination", subtitle: "Game 5 • Expert Final Exam", icon: "👑", count: 49, baseXP: 30, timer: 25, showZh: false, showSentence: true, autoHint: false },
+      forest: { title: "The Forbidden Forest", subtitle: "Random Practice • All 49 Words", icon: "🌲", count: 15, baseXP: 15, timer: 0, showZh: true, showSentence: true, autoHint: true },
+      practiceMistakes: { title: "Mistake Notebook Practice", subtitle: "Review & Master", icon: "📕", count: 20, baseXP: 15, timer: 0, showZh: true, showSentence: true, autoHint: true }
+    };
+
+    function startGame(mode) {
+      stopTimer();
+      const meta = GAME_META[mode];
+      let pool = [];
+      if (mode === "practiceMistakes") {
+        pool = Object.keys(state.mistakes).map(id => VOCAB_DB.find(w => w.id === Number(id))).filter(Boolean);
+        if (!pool.length) { navigate("mistakes"); return; }
+      } else {
+        pool = shuffle(ACTIVE_WORDS).slice(0, meta.count);
+      }
+
+      // Build power charges based on unlocked XP
+      const charges = {};
+      POWERS_CONFIG.forEach(p => {
+        charges[p.id] = state.xp >= p.unlockXP ? p.maxCharges : 0;
+      });
+
+      gameSession = {
+        mode,
+        meta,
+        questions: pool.map(w => ({
+          word: w,
+          sentence: pickRandom(w.sentences),
+          options: shuffle([w.en, ...w.distractors])
+        })),
+        index: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        streak: 0,
+        sessionXP: 0,
+        answered: false,
+        hintRevealed: meta.showZh,
+        doubleXPActive: false,
+        phoenixActive: false,
+        timeLeft: meta.timer,
+        startTime: Date.now(),
+        opponentHP: 100,
+        masteredThisRun: [],
+        missedThisRun: [],
+        charges
+      };
+
+      setMentor(mode === "game5" ? MENTOR_LINES.exam : `Entering ${meta.title}! Use your magical powers wisely.`);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      stopTimer();
+      const s = gameSession;
+      if (s.index >= s.questions.length || (s.mode === "game4" && s.opponentHP <= 0)) {
+        renderGameSummary();
+        return;
+      }
+
+      const q = s.questions[s.index];
+      s.answered = false;
+      s.hintRevealed = s.meta.showZh;
+      s.doubleXPActive = false;
+      s.phoenixActive = false;
+      s.timeLeft = s.meta.timer;
+
+      const el = document.getElementById("app-view");
+      const progressPct = Math.round((s.index / s.questions.length) * 100);
+
+      el.innerHTML = `
+        <section class="fade-in max-w-3xl mx-auto space-y-4">
+          <!-- Top Game Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs text-purple-300 font-semibold">${s.meta.icon} ${s.meta.subtitle}</div>
+              <h2 class="font-magic text-xl sm:text-2xl font-bold gold-text">${s.meta.title}</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              ${s.streak >= 2 ? `<span class="px-3 py-1 rounded-full bg-amber-900/80 border border-[#d4af37] text-amber-200 text-xs font-bold">🔥 ${s.streak} Streak!</span>` : ""}
+              ${s.meta.timer > 0 ? `<span id="q-timer" class="px-3 py-1 rounded-full bg-slate-900 border border-purple-400 text-purple-200 text-sm font-bold">⏱ ${s.timeLeft}s</span>` : ""}
+              <button onclick="navigate('map')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Exit</button>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2.5 rounded-full bg-slate-900 border border-[#d4af37]/30 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-purple-500 to-emerald-400 transition-all duration-300" style="width:${progressPct}%"></div>
+          </div>
+          <div class="flex justify-between text-xs text-slate-400">
+            <span>Question ${s.index + 1} / ${s.questions.length}</span>
+            <span>Session XP: <strong class="text-amber-300">+${s.sessionXP}</strong></span>
+          </div>
+
+          <!-- Dueling Opponent Bar (Game 4 only) -->
+          ${s.mode === "game4" ? `
+            <div class="magic-card rounded-2xl p-3 flex items-center gap-3 border-rose-500/40">
+              <span class="text-3xl">🧛</span>
+              <div class="flex-1">
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-bold text-rose-200">Dark Wizard's Magical Shield</span>
+                  <span class="font-bold text-rose-300">${s.opponentHP} / 100 HP</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-rose-700 to-rose-400 transition-all duration-300" style="width:${s.opponentHP}%"></div>
+                </div>
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- Question Card -->
+          <div class="magic-card rounded-3xl p-5 sm:p-7 space-y-5">
+            <!-- Chinese Clue / Hint -->
+            <div class="text-center">
+              ${s.hintRevealed ? `
+                <div class="text-xs uppercase tracking-wider text-purple-300 mb-1">Traditional Chinese Clue</div>
+                <div id="clue-zh" class="text-2xl sm:text-3xl font-bold text-amber-200">${q.word.zh}</div>
+              ` : `
+                <div id="clue-zh" class="hidden">
+                  <div class="text-xs uppercase tracking-wider text-purple-300 mb-1">Hint Revealed</div>
+                  <div class="text-2xl font-bold text-amber-200">${q.word.zh}</div>
+                </div>
+                ${s.mode !== "game5" ? `<button id="btn-hint" onclick="revealHint()" class="px-4 py-1.5 rounded-full bg-purple-900/70 border border-[#d4af37]/50 text-xs font-bold text-amber-200 hover:bg-purple-800 transition">💡 Show Chinese Hint</button>` : `<span class="text-xs text-slate-400 italic">Exam Mode: No automatic Chinese hints</span>`}
+              `}
+            </div>
+
+            <!-- Context Sentence -->
+            ${s.meta.showSentence ? `
+              <div class="bg-slate-900/75 border border-[#d4af37]/25 rounded-2xl p-4 sm:p-5 text-center text-base sm:text-xl leading-relaxed text-slate-100 font-medium">
+                "${q.sentence.replace("______", `<span class="word-blank">______</span>`)}"
+              </div>
+            ` : ""}
+
+            <!-- 4 Multiple Choice Options -->
+            <div id="choices-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${q.options.map((opt, idx) => {
+                const letter = ["A", "B", "C", "D"][idx];
+                return `
+                  <button data-opt="${opt}" onclick="submitAnswer('${opt.replace(/'/g, "\\'")}', this)"
+                    class="choice-btn rounded-2xl p-4 text-left flex items-center gap-3 text-base sm:text-lg font-semibold text-white">
+                    <span class="w-8 h-8 rounded-full bg-purple-900/80 border border-[#d4af37]/50 flex items-center justify-center text-sm font-bold text-amber-200 shrink-0">${letter}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Feedback Box -->
+            <div id="feedback-box" class="hidden rounded-2xl p-4 text-sm"></div>
+
+            <!-- Next Button -->
+            <div class="flex justify-end">
+              <button id="btn-next" onclick="nextQuestion()" class="hidden btn-gold px-6 py-2.5 rounded-xl font-bold text-sm">
+                ${s.index + 1 === s.questions.length ? "Finish & View Results →" : "Next Question →"}
+              </button>
+            </div>
+          </div>
+
+          <!-- Usable Magical Powers Bar -->
+          <div class="magic-card rounded-2xl p-3">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-2 font-semibold">Magical Powers (Click to cast during this question)</div>
+            <div class="flex flex-wrap gap-2">
+              ${POWERS_CONFIG.map(p => {
+                const left = s.charges[p.id] || 0;
+                const unlocked = state.xp >= p.unlockXP;
+                return `
+                  <button id="pwr-${p.id}" onclick="usePower('${p.id}')" ${(!unlocked || left <= 0) ? "disabled" : ""}
+                    title="${p.desc}"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition
+                    ${unlocked && left > 0 ? "bg-purple-950/90 border-[#d4af37]/50 text-amber-100 hover:bg-purple-800" : "bg-slate-900/70 border-slate-700 text-slate-500 cursor-not-allowed"}">
+                    <span>${unlocked ? p.icon : "🔒"}</span>
+                    <span class="hidden sm:inline">${p.name}</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-black/40 text-[10px]">${left}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+
+      // Start countdown timer if mode has one
+      if (s.meta.timer > 0) {
+        activeTimer = setInterval(() => {
+          s.timeLeft--;
+          const tEl = document.getElementById("q-timer");
+          if (tEl) {
+            tEl.textContent = `⏱ ${s.timeLeft}s`;
+            if (s.timeLeft <= 5) tEl.classList.add("text-rose-300", "border-rose-400");
+          }
+          if (s.timeLeft <= 0) {
+            stopTimer();
+            handleTimeout();
+          }
+        }, 1000);
+      }
+    }
+
+    function revealHint() {
+      const box = document.getElementById("clue-zh");
+      const btn = document.getElementById("btn-hint");
+      if (box) box.classList.remove("hidden");
+      if (btn) btn.classList.add("hidden");
+      sfxUnlock();
+    }
+
+    function usePower(id) {
+      const s = gameSession;
+      if (!s || s.answered || s.charges[id] <= 0) return;
+      const q = s.questions[s.index];
+
+      if (id === "wisdom") {
+        revealHint();
+        showToast("📜 Spell of Wisdom revealed a hint!");
+      } else if (id === "timeTurner") {
+        if (s.meta.timer <= 0) { showToast("No timer in this mode!"); return; }
+        s.timeLeft += 10;
+        const tEl = document.getElementById("q-timer");
+        if (tEl) tEl.textContent = `⏱ ${s.timeLeft}s`;
+        showToast("⏳ Time Turner added +10 seconds!");
+      } else if (id === "goldenQuill") {
+        const wrongBtns = [...document.querySelectorAll("#choices-grid .choice-btn")]
+          .filter(b => b.dataset.opt !== q.word.en && !b.classList.contains("eliminated"));
+        if (wrongBtns.length) {
+          pickRandom(wrongBtns).classList.add("eliminated");
+          showToast("🪶 Golden Quill eliminated 1 wrong answer!");
+        }
+      } else if (id === "cloak") {
+        const wrongBtns = [...document.querySelectorAll("#choices-grid .choice-btn")]
+          .filter(b => b.dataset.opt !== q.word.en && !b.classList.contains("eliminated"));
+        shuffle(wrongBtns).slice(0, 2).forEach(b => b.classList.add("eliminated"));
+        showToast("🧥 Invisible Cloak hid 2 distracting choices!");
+      } else if (id === "phoenix") {
+        s.phoenixActive = true;
+        showToast("🔥 Phoenix Protection is active for this question!");
+      } else if (id === "wand") {
+        s.doubleXPActive = true;
+        showToast("⚡ Legendary Wand active: 2x XP for this question!");
+      }
+
+      s.charges[id]--;
+      sfxUnlock();
+      const btn = document.getElementById(`pwr-${id}`);
+      if (btn) {
+        btn.querySelector("span:last-child").textContent = s.charges[id];
+        if (s.charges[id] <= 0) btn.disabled = true;
+      }
+    }
+
+    function submitAnswer(chosen, btnEl) {
+      const s = gameSession;
+      if (s.answered) return;
+      s.answered = true;
+      stopTimer();
+
+      const q = s.questions[s.index];
+      const isCorrect = chosen === q.word.en;
+      const allBtns = document.querySelectorAll("#choices-grid .choice-btn");
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (b.dataset.opt === q.word.en) b.classList.add("correct");
+      });
+
+      state.totalAnswered++;
+      const fb = document.getElementById("feedback-box");
+
+      if (isCorrect) {
+        s.correctCount++;
+        s.streak++;
+        state.totalCorrect++;
+        if (s.streak > state.bestStreak) state.bestStreak = s.streak;
+        if (!state.masteredIds.includes(q.word.id)) state.masteredIds.push(q.word.id);
+        s.masteredThisRun.push(q.word.en);
+
+        let earned = s.meta.baseXP;
+        if (s.mode === "game4") {
+          if (s.timeLeft >= 20) earned += 10;
+          if (s.streak >= 3) earned += 10;
+          s.opponentHP = Math.max(0, s.opponentHP - 20);
+        }
+        if (s.mode === "game5") {
+          if (s.streak === 5) { earned += 50; showToast("🎉 5-Streak Bonus: +50 XP!"); }
+          if (s.streak === 10) { state.legendaryUnlocked = true; showToast("👑 LEGENDARY REWARD UNLOCKED!"); }
+        }
+        if (s.doubleXPActive) earned *= 2;
+
+        s.sessionXP += earned;
+        state.xp += earned;
+        sfxCorrect();
+        setMentor(s.streak >= 3 ? MENTOR_LINES.streak : pickRandom(MENTOR_LINES.correct));
+
+        fb.className = "rounded-2xl p-4 text-sm bg-emerald-950/70 border border-emerald-500/60 text-emerald-100 fade-in";
+        fb.innerHTML = `<div class="font-bold text-emerald-300 mb-1">✨ Correct! +${earned} XP ${s.doubleXPActive ? "(2x Wand Bonus!)" : ""}</div>
+          <div>${q.word.explanation}</div>`;
+      } else {
+        if (btnEl) btnEl.classList.add("wrong");
+        if (s.phoenixActive) {
+          sfxUnlock();
+          fb.className = "rounded-2xl p-4 text-sm bg-amber-950/70 border border-amber-400/60 text-amber-100 fade-in";
+          fb.innerHTML = `<div class="font-bold text-amber-300 mb-1">🔥 Phoenix Protection saved you!</div>
+            <div>Correct spelling: <strong>${q.word.en}</strong> (${q.word.zh}). ${q.word.explanation}</div>`;
+        } else {
+          s.wrongCount++;
+          s.streak = 0;
+          s.missedThisRun.push(q.word);
+          if (s.mode === "game4") s.opponentHP = Math.min(100, s.opponentHP + 10);
+          if (!state.mistakes[q.word.id]) state.mistakes[q.word.id] = { count: 0, last: 0 };
+          state.mistakes[q.word.id].count++;
+          state.mistakes[q.word.id].last = Date.now();
+          sfxWrong();
+          setMentor(pickRandom(MENTOR_LINES.wrong));
+
+          fb.className = "rounded-2xl p-4 text-sm bg-rose-950/70 border border-rose-500/60 text-rose-100 fade-in";
+          fb.innerHTML = `<div class="font-bold text-rose-300 mb-1">Not quite! Correct spelling: <span class="underline">${q.word.en}</span> (${q.word.zh})</div>
+            <div>${q.word.explanation}</div>`;
+        }
+      }
+
+      saveState();
+      fb.classList.remove("hidden");
+      document.getElementById("btn-next").classList.remove("hidden");
+    }
+
+    function handleTimeout() {
+      if (gameSession.answered) return;
+      showToast("⏱ Time's up!");
+      submitAnswer("__TIMEOUT__", null);
+    }
+
+    function nextQuestion() {
+      gameSession.index++;
+      renderQuestion();
+    }
+
+    function renderGameSummary() {
+      stopTimer();
+      sfxComplete();
+      const s = gameSession;
+      const total = s.correctCount + s.wrongCount;
+      const acc = total ? Math.round((s.correctCount / total) * 100) : 0;
+      const elapsed = Math.max(1, Math.round((Date.now() - s.startTime) / 1000));
+
+      if (acc >= 60 && !state.completedModes.includes(s.mode)) {
+        state.completedModes.push(s.mode);
+      }
+      saveState();
+      setMentor(MENTOR_LINES.complete);
+
+      let grade = "";
+      if (acc >= 90) grade = "GRAND MASTER OF SPELLING";
+      else if (acc >= 80) grade = "MASTER WIZARD";
+      else if (acc >= 70) grade = "ADVANCED SPELLCASTER";
+      else if (acc >= 60) grade = "APPRENTICE WIZARD";
+      else grade = "RETURN TO THE LIBRARY AND PRACTICE";
+
+      const el = document.getElementById("app-view");
+      el.innerHTML = `
+        <section class="fade-in max-w-2xl mx-auto">
+          <div class="magic-card rounded-3xl p-6 sm:p-8 text-center space-y-5">
+            <div class="text-5xl">🏆</div>
+            <h2 class="font-magic text-2xl sm:text-3xl font-bold gold-text">${s.meta.title} Complete!</h2>
+            <div class="inline-block px-4 py-1.5 rounded-full bg-purple-900/80 border border-[#d4af37] text-amber-200 font-magic font-bold text-sm">
+              ${grade}
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-700">
+                <div class="text-xs text-slate-400">Correct</div>
+                <div class="text-2xl font-bold text-emerald-400">${s.correctCount}</div>
+              </div>
+              <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-700">
+                <div class="text-xs text-slate-400">Incorrect</div>
+                <div class="text-2xl font-bold text-rose-400">${s.wrongCount}</div>
+              </div>
+              <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-700">
+                <div class="text-xs text-slate-400">Accuracy</div>
+                <div class="text-2xl font-bold text-amber-300">${acc}%</div>
+              </div>
+              <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-700">
+                <div class="text-xs text-slate-400">Time</div>
+                <div class="text-2xl font-bold text-purple-300">${formatTime(elapsed)}</div>
+              </div>
+            </div>
+
+            <div class="text-sm text-amber-200 font-semibold">Total XP Earned This Quest: +${s.sessionXP} XP</div>
+
+            ${s.missedThisRun.length > 0 ? `
+              <div class="text-left bg-rose-950/40 border border-rose-500/40 rounded-2xl p-4">
+                <div class="text-xs font-bold text-rose-200 mb-2">Words That Need Further Practice:</div>
+                <div class="flex flex-wrap gap-2">
+                  ${s.missedThisRun.map(w => `<span class="px-2.5 py-1 rounded-full bg-rose-900/70 text-rose-100 text-xs">${w.en} (${w.zh})</span>`).join("")}
+                </div>
+              </div>
+            ` : `<div class="text-sm text-emerald-300 font-bold">✨ Flawless Victory! Every word answered correctly!</div>`}
+
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="startGame('${s.mode}')" class="btn-magic px-5 py-2.5 rounded-xl font-bold text-sm text-white">Play Again</button>
+              <button onclick="navigate('map')" class="btn-gold px-5 py-2.5 rounded-xl font-bold text-sm">Castle Map</button>
+              <button onclick="navigate('dashboard')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold">Home</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /*************************************************************************
+     * 9. ANIMATED MAGICAL BACKGROUND CANVAS (STARS + FLOATING SPARKLES)
+     *************************************************************************/
+    (function initMagicCanvas() {
+      const canvas = document.getElementById("magic-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, particles = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2 + 0.6,
+          vy: -(Math.random() * 0.28 + 0.06),
+          alpha: Math.random() * 0.7 + 0.2,
+          phase: Math.random() * Math.PI * 2,
+          gold: Math.random() > 0.45
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.y += p.vy;
+          p.phase += 0.02;
+          if (p.y < -10) {
+            p.y = h + 10;
+            p.x = Math.random() * w;
+          }
+          const a = p.alpha * (0.6 + 0.4 * Math.sin(p.phase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold ? `rgba(212, 175, 55, ${a})` : `rgba(196, 181, 253, ${a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    })();
+
+    /*************************************************************************
+     * 10. INITIALIZE APP
+     *************************************************************************/
+    window.addEventListener("DOMContentLoaded", () => {
+      updateHeader();
+      navigate("dashboard");
+    });
+  </script>
+</body>
+</html>
